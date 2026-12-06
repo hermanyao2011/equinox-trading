@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart Caller — chart patterns, called as they form</title>
+<meta name="description" content="Chart Caller is a Windows app that watches crypto, futures and index charts beside TradingView and calls out patterns, setups and key levels as they form.">
+<meta property="og:title" content="Chart Caller">
+<meta property="og:description" content="Chart patterns and trade setups, called as they form. A Windows companion app for TradingView.">
+<meta property="og:image" content="app.png">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Crect x='7' y='14' width='4' height='11' fill='%23a8843f'/%3E%3Crect x='14' y='10' width='4' height='12' fill='%23d6b46e'/%3E%3Crect x='21' y='6' width='4' height='11' fill='%23f0d9a0'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #060607; --surface: #0f0f11; --raise: #17161a;
+    --border: rgba(214,180,110,0.14); --border-strong: rgba(214,180,110,0.32);
+    --text: #f2ede3; --text-2: #a39d91; --text-3: #716b61;
+    --gold: #d6b46e; --gold-hi: #f0d9a0; --gold-lo: #a8843f;
+    --gold-grad: linear-gradient(135deg, #f3e2b3 0%, #d6b46e 45%, #a8843f 100%);
+    --serif: "Cormorant Garamond", "Bodoni MT", Didot, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--gold); text-underline-offset: 4px; text-decoration-color: rgba(214,180,110,.4); }
+  a:hover { color: var(--gold-hi); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: rgba(214,180,110,.35); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+  .gold-text { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(6,6,7,.72); border-bottom: 1px solid var(--border); }
+  .nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .wordmark { font-family: var(--serif); font-size: 18px; letter-spacing: .32em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+  .nav nav { display: flex; gap: 26px; margin-left: auto; }
+  .nav nav a { color: var(--text-2); text-decoration: none; font-size: 14px; }
+  .nav nav a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; border-radius: 12px; padding: 13px 24px; font-weight: 650; letter-spacing: .03em; text-decoration: none; border: 1px solid var(--border-strong); color: var(--gold-hi); background: rgba(255,255,255,.02); transition: transform .15s ease, box-shadow .2s ease, background .2s ease; cursor: pointer; font-size: 15px; }
+  .btn:hover { transform: translateY(-1px); background: rgba(214,180,110,.1); color: var(--gold-hi); }
+  .btn.gold { background: var(--gold-grad); color: #17130a; border-color: transparent; box-shadow: 0 16px 40px -16px rgba(214,180,110,.75); }
+  .btn.gold:hover { box-shadow: 0 20px 50px -14px rgba(214,180,110,.95); color: #17130a; }
+  .btn.sm { padding: 9px 18px; font-size: 14px; border-radius: 10px; }
+  .btn svg { flex: none; }
+
+  /* hero */
+  .hero { position: relative; text-align: center; padding: 84px 0 0; background: radial-gradient(1100px 620px at 50% -6%, #211a10 0%, #0b0a0a 56%, var(--page) 100%); }
+  .art { position: absolute; inset: 0; width: 100%; height: 620px; opacity: .5; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, transparent); mask-image: linear-gradient(180deg, transparent, #000 40%, transparent); }
+  .hero .wrap { position: relative; }
+  .eyebrow { color: var(--gold); letter-spacing: .34em; text-transform: uppercase; font-size: 12px; margin: 0 0 18px; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 7vw, 78px); line-height: 1.04; margin: 0 0 22px; letter-spacing: .005em; text-wrap: balance; }
+  h1 em { font-style: italic; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .lede { color: var(--text-2); font-size: 18px; max-width: 640px; margin: 0 auto 34px; text-wrap: pretty; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .meta { color: var(--text-3); font-size: 13px; margin-top: 16px; }
+  .shot { margin: 64px auto 0; max-width: 1060px; border-radius: 16px; border: 1px solid transparent; padding: 0; overflow: hidden;
+    background: linear-gradient(#0f0f11, #0f0f11) padding-box, linear-gradient(160deg, #f3e2b3 0%, #a8843f 26%, #2a241a 60%, #6b5a34 100%) border-box;
+    box-shadow: 0 60px 140px -50px rgba(214,180,110,.5), 0 30px 60px -30px #000; }
+  .shot .bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; background: #151416; border-bottom: 1px solid var(--border); }
+  .shot .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3327; }
+  .shot .bar span { margin-left: 8px; color: var(--text-3); font-size: 12px; letter-spacing: .08em; }
+  .shot img { display: block; width: 100%; height: auto; }
+  .rise { animation: rise .9s cubic-bezier(.2,.8,.2,1) backwards; }   /* visible by default; the animation only adds the entrance */
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .16s; } .rise.d3 { animation-delay: .24s; } .rise.d4 { animation-delay: .32s; } .rise.d5 { animation-delay: .5s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+
+  /* sections */
+  section { padding: 104px 0 0; }
+  .sec-h { text-align: center; margin-bottom: 48px; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4.4vw, 48px); line-height: 1.1; margin: 0 0 14px; text-wrap: balance; }
+  .sec-h p { color: var(--text-2); max-width: 600px; margin: 0 auto; text-wrap: pretty; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { border: 1px solid var(--border); border-radius: 18px; padding: 26px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); transition: border-color .25s ease, transform .25s ease; }
+  .card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+  .card .ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; margin-bottom: 16px; border: 1px solid var(--border-strong); background: rgba(214,180,110,.07); }
+  .card h3 { font-family: var(--serif); font-weight: 500; font-size: 23px; margin: 0 0 8px; }
+  .card p { color: var(--text-2); margin: 0; font-size: 15px; }
+  .calls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-top: 18px; }
+  .calls div { padding: 24px; border-right: 1px solid var(--border); }
+  .calls div:last-child { border-right: 0; }
+  .calls h4 { margin: 0 0 10px; color: var(--gold); font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
+  .calls ul { margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: 14.5px; display: grid; gap: 5px; }
+
+  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 840px; margin: 0 auto; }
+  .pcard { position: relative; display: flex; flex-direction: column; border-radius: 20px; padding: 32px; border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); }
+  .pcard.featured { border: 1px solid transparent; background: linear-gradient(180deg, #17140f, #0e0d0c) padding-box, linear-gradient(145deg, #f3e2b3 0%, #a8843f 32%, #3a3020 62%, #d6b46e 100%) border-box; box-shadow: 0 40px 90px -40px rgba(214,180,110,.45); }
+  .ribbon { position: absolute; top: -11px; left: 32px; background: var(--gold-grad); color: #17130a; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+  .pcard h3 { font-family: var(--serif); font-weight: 500; font-size: 30px; margin: 0; }
+  .pcard .for { color: var(--text-2); margin: 2px 0 20px; font-size: 15px; }
+  .price { display: flex; align-items: baseline; gap: 8px; margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+  .price .amt { font-family: var(--serif); font-size: 58px; line-height: 1; font-weight: 500; }
+  .featured .price .amt { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .price .per { color: var(--text-2); font-size: 15px; }
+  .feat { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; font-size: 15px; }
+  .feat li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; }
+  .feat li::before { content: ''; width: 5px; height: 10px; margin: 5px 0 0 5px; border: solid var(--gold); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .feat small { display: block; color: var(--text-3); font-size: 12.5px; }
+  .note { max-width: 840px; margin: 26px auto 0; text-align: center; color: var(--text-2); border: 1px solid var(--border-strong); background: rgba(214,180,110,.06); border-radius: 14px; padding: 16px 22px; font-size: 15px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: step; }
+  .step { border: 1px solid var(--border); border-radius: 18px; padding: 26px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); counter-increment: step; }
+  .step::before { content: counter(step); font-family: var(--serif); font-size: 44px; line-height: 1; display: block; margin-bottom: 12px; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 650; }
+  .step p { margin: 0; color: var(--text-2); font-size: 15px; }
+  .step code, .faq code { font-family: Consolas, "Cascadia Mono", Menlo, monospace; font-size: .92em; color: var(--gold-hi); background: rgba(214,180,110,.08); padding: 1px 6px; border-radius: 5px; }
+  .warn { margin-top: 18px; border: 1px dashed rgba(251,179,21,.45); background: rgba(251,179,21,.05); color: #e9d6a3; border-radius: 14px; padding: 16px 20px; font-size: 14.5px; }
+  .warn b { color: #f3d38a; }
+
+  .faq { max-width: 800px; margin: 0 auto; display: grid; gap: 10px; }
+  details { border: 1px solid var(--border); border-radius: 14px; background: rgba(255,255,255,.02); }
+  details[open] { border-color: var(--border-strong); }
+  summary { cursor: pointer; padding: 17px 22px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; color: var(--gold); font-weight: 400; font-size: 20px; line-height: 1.2; }
+  details[open] summary::after { content: '–'; }
+  details p { margin: 0; padding: 0 22px 19px; color: var(--text-2); font-size: 15px; }
+
+  .final { text-align: center; padding: 110px 0 96px; }
+  .final h2 { margin-bottom: 26px; }
+  footer { border-top: 1px solid var(--border); padding: 30px 0 46px; color: var(--text-3); font-size: 13px; text-align: center; line-height: 1.75; }
+  footer .wrap { max-width: 860px; }
+
+  @media (max-width: 900px) {
+    .grid, .steps { grid-template-columns: 1fr 1fr; }
+    .calls { grid-template-columns: 1fr 1fr; } .calls div:nth-child(2) { border-right: 0; } .calls div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+    .nav nav { display: none; } .nav .btn { margin-left: auto; }
+  }
+  @media (max-width: 640px) {
+    .grid, .steps, .plans, .calls { grid-template-columns: 1fr; }
+    .calls div { border-right: 0; border-bottom: 1px solid var(--border); } .calls div:last-child { border-bottom: 0; }
+    .hero { padding-top: 56px; } section { padding-top: 76px; } .wrap { padding: 0 20px; }
+    .wordmark { font-size: 15px; letter-spacing: .24em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } html { scroll-behavior: auto; } .card, .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="wordmark gold-text" href="#top" aria-label="Chart Caller, back to top">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="5" height="13" rx="1" fill="#a8843f"/><rect x="13.5" y="8" width="5" height="14" rx="1" fill="#d6b46e"/><rect x="22" y="3" width="5" height="13" rx="1" fill="#f0d9a0"/></svg>
+      Chart Caller
+    </a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#membership">Membership</a>
+      <a href="#install">Install</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn gold sm" data-download href="https://github.com/hermanyao2011/chart-caller/releases/latest/download/Chart-Caller-Windows.zip">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="art" id="art" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="wrap">
+      <p class="eyebrow rise">A companion for TradingView · Windows</p>
+      <h1 class="rise d1">Every pattern, <em>called as it forms.</em></h1>
+      <p class="lede rise d2">Chart Caller watches your markets and tells you what the chart is doing: the setups, the patterns, and the levels that matter. On screen and out loud, as each bar closes.</p>
+      <div class="cta-row rise d3">
+        <a class="btn gold" data-download href="https://github.com/hermanyao2011/chart-caller/releases/latest/download/Chart-Caller-Windows.zip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+          Download for Windows
+        </a>
+        <a class="btn" href="#install">How to install</a>
+      </div>
+      <p class="meta rise d4"><span id="dlMeta">Version 1.0.0 · 139 MB · Windows 10 and 11</span></p>
+      <figure class="shot rise d5" style="margin-left:auto;margin-right:auto">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>CHART CALLER</span></div>
+        <img src="app.png" width="1484" height="901" alt="Chart Caller showing a Bitcoin candlestick chart with moving averages and support and resistance lines, a watchlist of crypto, futures and indices on the left, and a market read and list of pattern callouts on the right.">
+      </figure>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-h">
+        <p class="eyebrow">What it does</p>
+        <h2>A second pair of eyes on <em class="gold-text" style="font-style:italic">every chart</em></h2>
+        <p>Open it beside TradingView, pick the same symbol and timeframe, and let it watch.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d6b46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-9"/><path d="M14 5h4v4"/></svg></div><h3>Pattern detection</h3><p>Triangles, wedges, flags, channels, double tops and head-and-shoulders are found from confirmed swing points and drawn on the chart.</p></div>
+        <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d6b46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h3>Setups with levels</h3><p>Each callout explains why it fired and shows textbook entry, stop and target levels, with the reward-to-risk worked out.</p></div>
+        <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d6b46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg></div><h3>Market read</h3><p>Trend, momentum, volatility and the nearest support and resistance, plus which playbook suits the market right now.</p></div>
+        <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d6b46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 6a9 9 0 010 12"/></svg></div><h3>Voice callouts</h3><p>New setups are spoken aloud, so you can keep your eyes on your own chart. <span style="color:var(--text-3)">Ultra.</span></p></div>
+        <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d6b46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></div><h3>Whole-watchlist alerts</h3><p>Every symbol on your list is scanned in the background, and it keeps watching from the tray when the window is closed. <span style="color:var(--text-3)">Ultra.</span></p></div>
+        <div class="card"><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d6b46e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>No repainting</h3><p>Callouts fire only when a bar has closed and never change afterwards. What you saw is what happened.</p></div>
+      </div>
+      <div class="calls">
+        <div><h4>Setups</h4><ul><li>Trend pullback</li><li>Breakout and breakdown</li><li>Breakout retest</li><li>Range fade</li><li>Squeeze breakout</li></ul></div>
+        <div><h4>Chart patterns</h4><ul><li>Double top and bottom</li><li>Head and shoulders</li><li>Bull and bear flags</li><li>Triangles and wedges</li><li>Channels and ranges</li></ul></div>
+        <div><h4>Candles</h4><ul><li>Engulfing</li><li>Hammer, shooting star</li><li>Morning and evening star</li><li>Three soldiers, three crows</li></ul></div>
+        <div><h4>Signals</h4><ul><li>Break of structure</li><li>Change of character</li><li>Failed breakout</li><li>RSI divergence</li><li>EMA crosses</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="membership">
+    <div class="wrap">
+      <div class="sec-h">
+        <p class="eyebrow">Membership</p>
+        <h2>Two ways in</h2>
+        <p>The download is free. Inside the app, an access key opens your membership.</p>
+      </div>
+      <div class="plans">
+        <article class="pcard">
+          <h3>Pro</h3>
+          <p class="for">For crypto traders</p>
+          <div class="price"><span class="amt">$19.99</span><span class="per">per month</span></div>
+          <ul class="feat">
+            <li><span>Live crypto charts<small>Bitcoin, Ethereum, Solana and any pair you add</small></span></li>
+            <li><span>30+ setups, chart patterns and signals</span></li>
+            <li><span>Market read and playbook on every timeframe</span></li>
+            <li><span>Entry, stop and target levels drawn on the chart</span></li>
+          </ul>
+        </article>
+        <article class="pcard featured">
+          <div class="ribbon">Most complete</div>
+          <h3>Ultra</h3>
+          <p class="for">Every market, hands-free</p>
+          <div class="price"><span class="amt">$100</span><span class="per">per month</span></div>
+          <ul class="feat">
+            <li><span>Everything in Pro</span></li>
+            <li><span>Futures and indices<small>ES, NQ, YM, RTY, gold, crude, SPX, VIX and more · prices delayed 10–15 minutes</small></span></li>
+            <li><span>Spoken voice callouts</span></li>
+            <li><span>Background alerts across your whole watchlist</span></li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Chart Caller is in early access. Memberships aren’t on sale yet, so for now you sign in with an access key you’ve been given.</p>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-h">
+        <p class="eyebrow">Install</p>
+        <h2>Running in about a minute</h2>
+        <p>There is no installer. Chart Caller runs straight from its folder.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Download</h3><p>Get <code>Chart-Caller-Windows.zip</code> with the button on this page. It is about 139 MB.</p></div>
+        <div class="step"><h3>Unzip</h3><p>Right-click the zip and choose <b>Extract All</b>. Keep the extracted folder together; the app needs every file in it.</p></div>
+        <div class="step"><h3>Open and sign in</h3><p>Double-click <code>Chart Caller.exe</code>, then enter your access key exactly as given. It is case-sensitive.</p></div>
+      </div>
+      <p class="warn"><b>Windows will probably warn you the first time.</b> Chart Caller is new and isn’t code-signed yet, so Windows may show “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>. Your browser may also ask you to confirm keeping the download.</p>
+      <div class="cta-row" style="margin-top:34px">
+        <a class="btn gold" data-download href="https://github.com/hermanyao2011/chart-caller/releases/latest/download/Chart-Caller-Windows.zip">Download for Windows</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-h">
+        <p class="eyebrow">Questions</p>
+        <h2>Good to know</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is this financial advice?</summary><p>No. Chart Caller is rule-based pattern detection for education and screening. It does not predict prices, and patterns fail often. The entry, stop and target levels are textbook levels for the pattern, not recommendations.</p></details>
+        <details><summary>Does it place trades or connect to my broker?</summary><p>No. It never places trades and has no access to any trading account. It only reads public price data.</p></details>
+        <details><summary>Does it read my TradingView charts?</summary><p>No. TradingView doesn’t let other apps read your charts, so Chart Caller follows the same markets with its own price feed. Pick the same symbol and timeframe in both.</p></details>
+        <details><summary>How fresh are the prices?</summary><p>Crypto prices are live. Futures and index prices are delayed about 10 to 15 minutes, so they will lag a real-time futures chart. Use 15-minute bars or higher for those.</p></details>
+        <details><summary>Which computers does it run on?</summary><p>Windows 10 and Windows 11. There is no Mac or phone version yet.</p></details>
+        <details><summary>How do I stop or remove it?</summary><p>Closing the window leaves it running in the tray by the clock; right-click the tray icon and choose Quit. To remove it, delete the folder you extracted.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="final">
+    <div class="wrap">
+      <h2>See what your chart is <em class="gold-text" style="font-style:italic">telling you.</em></h2>
+      <a class="btn gold" data-download href="https://github.com/hermanyao2011/chart-caller/releases/latest/download/Chart-Caller-Windows.zip">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+        Download for Windows
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Chart Caller is rule-based pattern detection for education and screening. It is not financial advice, does not predict prices and does not place trades. Trading involves risk of loss.<br>
+    Chart Caller is an independent app and is not affiliated with or endorsed by TradingView.
+  </div>
+</footer>
+
+<script>
+  // Where the download lives. Leave empty to use the zip sitting next to this page.
+  var DOWNLOAD_URL = 'https://github.com/hermanyao2011/chart-caller/releases/latest/download/Chart-Caller-Windows.zip';
+  if (DOWNLOAD_URL) document.querySelectorAll('[data-download]').forEach(function (a) { a.href = DOWNLOAD_URL; });
+
+  // Quiet gold candle chart behind the headline.
+  (function () {
+    var svg = document.getElementById('art'), seed = 11, p = 430, out = '';
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    for (var i = 0; i < 64; i++) {
+      var o = p, c = Math.max(90, Math.min(560, p - 3.6 + (rnd() - 0.5) * 58)), h = Math.min(o, c) - rnd() * 18, l = Math.max(o, c) + rnd() * 18, x = 14 + i * 25;
+      out += '<rect x="' + (x + 6.5) + '" y="' + h.toFixed(1) + '" width="1" height="' + (l - h).toFixed(1) + '" fill="#d6b46e" opacity=".22"/>' +
+        '<rect x="' + x + '" y="' + Math.min(o, c).toFixed(1) + '" width="14" height="' + Math.max(2, Math.abs(c - o)).toFixed(1) + '" rx="1.5" fill="' + (c < o ? '#d6b46e' : 'none') + '" stroke="#d6b46e" stroke-width="1" opacity="' + (c < o ? '.16' : '.26') + '"/>';
+      p = c;
+    }
+    svg.innerHTML = out;
+  })();
+</script>
+</body>
+</html>
