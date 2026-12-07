@@ -97,6 +97,10 @@
   .feat li { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; }
   .feat li::before { content: ''; width: 5px; height: 10px; margin: 5px 0 0 5px; border: solid var(--gold); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
   .feat small { display: block; color: var(--text-3); font-size: 12.5px; }
+  .pcard .feat { flex: 1; align-content: start; }
+  .plan-btn { margin-top: 26px; width: 100%; }
+  .note a { color: var(--gold-hi); }
+  .faq a { color: var(--gold-hi); }
   .note { max-width: 840px; margin: 26px auto 0; text-align: center; color: var(--text-2); border: 1px solid var(--border-strong); background: rgba(214,180,110,.06); border-radius: 14px; padding: 16px 22px; font-size: 15px; }
 
   .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; counter-reset: step; }
@@ -169,7 +173,7 @@
         </a>
         <a class="btn" href="#install">How to install</a>
       </div>
-      <p class="meta rise d4"><span id="dlMeta">Version 1.3.0 · 139 MB · Windows 10 and 11</span></p>
+      <p class="meta rise d4"><span id="dlMeta">Version 1.4.0 · 139 MB · Windows 10 and 11</span></p>
       <figure class="shot rise d5" style="margin-left:auto;margin-right:auto">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>EQUINOX TRADING</span></div>
         <img src="app.png" width="1484" height="901" alt="EQUINOX TRADING showing a Bitcoin candlestick chart with moving averages and support and resistance lines, a watchlist of crypto, futures and indices on the left, and a market read and list of pattern callouts on the right.">
@@ -206,7 +210,7 @@
       <div class="sec-h">
         <p class="eyebrow">Membership</p>
         <h2>Two ways in</h2>
-        <p>The download is free. Inside the app, an access key opens your membership.</p>
+        <p>The download is free. Pick a plan, pay on Stripe’s secure checkout, and your access key arrives by email.</p>
       </div>
       <div class="plans">
         <article class="pcard">
@@ -219,6 +223,7 @@
             <li><span>Market read and playbook on every timeframe</span></li>
             <li><span>Entry, stop and target levels drawn on the chart</span></li>
           </ul>
+          <a class="btn plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=pro">Get Pro · $20 a month</a>
         </article>
         <article class="pcard featured">
           <div class="ribbon">Most complete</div>
@@ -231,9 +236,11 @@
             <li><span>Spoken voice callouts</span></li>
             <li><span>Background alerts across your whole watchlist</span></li>
           </ul>
+          <a class="btn gold plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=ultra">Get Ultra · $100 a month</a>
         </article>
       </div>
-      <p class="note">EQUINOX TRADING is in early access. Memberships aren’t on sale yet, so for now you sign in with an access key you’ve been given.</p>
+      <p class="note" id="cancelNote" hidden>Checkout was cancelled. Nothing was charged.</p>
+      <p class="note">Payment is taken on Stripe’s secure checkout page, so we never see your card. Your access key arrives by email within a minute: open the app, choose <b>I already have an access key</b> and paste it in. Cancel, switch plan or change your card at any time on <a href="https://pay.equinoxtrading.net/manage">your subscription page</a>; a cancelled plan keeps working until the end of the month you paid for.</p>
     </div>
   </section>
 
@@ -247,7 +254,7 @@
       <div class="steps">
         <div class="step"><h3>Download</h3><p>Get <code>EQUINOX-TRADING-Windows.zip</code> with the button on this page. It is about 139 MB.</p></div>
         <div class="step"><h3>Unzip</h3><p>Right-click the zip and choose <b>Extract All</b>. Keep the extracted folder together; the app needs every file in it.</p></div>
-        <div class="step"><h3>Open and sign in</h3><p>Double-click <code>EQUINOX TRADING.exe</code>, then enter your access key exactly as given. It is case-sensitive.</p></div>
+        <div class="step"><h3>Open and sign in</h3><p>Double-click <code>EQUINOX TRADING.exe</code>, choose <b>I already have an access key</b>, and paste the key from your email exactly as given. It is case-sensitive.</p></div>
       </div>
       <p class="warn"><b>Windows will probably warn you the first time.</b> EQUINOX TRADING is new and isn’t code-signed yet, so Windows may show “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>. Your browser may also ask you to confirm keeping the download.</p>
       <p class="warn" style="border-style:solid;border-color:var(--border-strong);background:rgba(214,180,110,.06);color:var(--text-2)"><b style="color:var(--gold-hi)">Updating from an older copy?</b> Closing the window leaves the app running in the tray by the clock, and an old copy that is still running will keep showing the old version. Open the new download and it will offer to close the old copy for you. If you still see the old version, right-click its tray icon, choose <b style="color:var(--text)">Quit</b>, then open the new one. The version number is at the bottom of Settings.</p>
@@ -269,6 +276,8 @@
         <details><summary>Does it read my TradingView charts?</summary><p>No. TradingView doesn’t let other apps read your charts, so EQUINOX TRADING follows the same markets with its own price feed. Pick the same symbol and timeframe in both.</p></details>
         <details><summary>How fresh are the prices?</summary><p>Crypto prices are live. Futures and index prices are delayed about 10 to 15 minutes, so they will lag a real-time futures chart. Use 15-minute bars or higher for those.</p></details>
         <details><summary>Which computers does it run on?</summary><p>Windows 10 and Windows 11. There is no Mac or phone version yet.</p></details>
+        <details><summary>How do I cancel or switch plan?</summary><p>On <a href="https://pay.equinoxtrading.net/manage">your subscription page</a>: enter the email you paid with and Stripe sends you a sign-in link. From there you can cancel, switch between Pro and Ultra, or change your card. A cancelled plan keeps working until the end of the month you paid for, then the key stops.</p></details>
+        <details><summary>I paid but didn’t get my key</summary><p>It usually arrives within a minute; check your spam folder. If you still can’t find it, reply to your Stripe receipt email and we’ll send it again.</p></details>
         <details><summary>How do I stop or remove it?</summary><p>Closing the window leaves it running in the tray by the clock; right-click the tray icon and choose Quit. To remove it, delete the folder you extracted.</p></details>
       </div>
     </div>
@@ -288,7 +297,8 @@
 <footer>
   <div class="wrap">
     EQUINOX TRADING is rule-based pattern detection for education and screening. It is not financial advice, does not predict prices and does not place trades. Trading involves risk of loss.<br>
-    EQUINOX TRADING is an independent app and is not affiliated with or endorsed by TradingView.
+    EQUINOX TRADING is an independent app and is not affiliated with or endorsed by TradingView.<br>
+    <a href="https://pay.equinoxtrading.net/manage" style="color:var(--text-2)">Manage your subscription</a>
   </div>
 </footer>
 
@@ -296,6 +306,8 @@
   // Where the download lives. Leave empty to use the zip sitting next to this page.
   var DOWNLOAD_URL = 'https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Windows.zip';
   if (DOWNLOAD_URL) document.querySelectorAll('[data-download]').forEach(function (a) { a.href = DOWNLOAD_URL; });
+  // coming back from a checkout that was cancelled
+  if (/[?&]checkout=cancelled/.test(location.search)) { document.getElementById('cancelNote').hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
 
   // Quiet gold candle chart behind the headline.
   (function () {
