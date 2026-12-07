@@ -11,7 +11,7 @@ h1{font:400 42px Georgia,"Palatino Linotype",serif;margin:26px 0 6px}h2{font:500
 <h2>What we collect</h2>
 <ul><li><b>When you buy:</b> your email address, and the plan and subscription status, from Stripe. Stripe handles your card details; we never see or store them. Stripe's own privacy policy applies to what it collects.</li>
 <li><b>Your access key:</b> we store only a scrambled form of it (a SHA-256 hash), never the key itself.</li>
-<li><b>When the app checks your key:</b> about every 30 minutes the app sends that scrambled key to our server to confirm your membership is active. Our server and its host (Cloudflare) see your internet address when it does.</li></ul>
+<li><b>When the app checks your key:</b> every few minutes while the app is open, it sends that scrambled key to our server, together with a random ID for your computer, to confirm your membership is active and that the key is being used on only one computer at a time. The computer ID is made up by the app; it does not contain your name or anything about your files. Our server and its host (Cloudflare) see your internet address when it does.</li></ul>
 <h2>What we do not collect</h2>
 <p>The app does not send us your watchlist, your settings, your charts or anything about your trading. It downloads public price data and public social-media posts directly from their providers, sending only the name of the market being looked up.</p>
 <h2>How we use it</h2>
