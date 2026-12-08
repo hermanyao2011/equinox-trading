@@ -83,7 +83,7 @@
   .calls h4 { margin: 0 0 10px; color: var(--gold); font-size: 11.5px; letter-spacing: .22em; text-transform: uppercase; font-weight: 500; }
   .calls ul { margin: 0; padding: 0; list-style: none; color: var(--text-2); font-size: 14.5px; display: grid; gap: 5px; }
 
-  .plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 840px; margin: 0 auto; }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1120px; margin: 0 auto; }
   .pcard { position: relative; display: flex; flex-direction: column; border-radius: 20px; padding: 32px; border: 1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); }
   .pcard.featured { border: 1px solid transparent; background: linear-gradient(180deg, #17140f, #0e0d0c) padding-box, linear-gradient(145deg, #f3e2b3 0%, #a8843f 32%, #3a3020 62%, #d6b46e 100%) border-box; box-shadow: 0 40px 90px -40px rgba(214,180,110,.45); }
   .ribbon { position: absolute; top: -11px; left: 32px; background: var(--gold-grad); color: #17130a; font-size: 10.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
@@ -171,6 +171,12 @@
   .pcard.featured { background: radial-gradient(420px circle at var(--mx, -600px) var(--my, -600px), rgba(214,180,110,.12), transparent 62%) padding-box, linear-gradient(180deg, #17140f, #0e0d0c) padding-box,
       conic-gradient(from var(--ang), #3a3020 0%, #f3e2b3 7%, #a8843f 16%, #3a3020 30%, #3a3020 50%, #d6b46e 58%, #6b5a34 68%, #3a3020 80%) border-box; animation: orbit 9s linear infinite; }
   @keyframes orbit { to { --ang: 360deg; } }
+  /* the AEGIS card: steel and gold */
+  .pcard.aegis { border: 1px solid transparent; background: radial-gradient(420px circle at var(--mx, -600px) var(--my, -600px), rgba(200,210,224,.10), transparent 62%) padding-box, linear-gradient(180deg, #121417, #0c0d0f) padding-box,
+      linear-gradient(160deg, #c9d2de 0%, #5d6672 40%, #2a2e35 70%, #d6b46e 100%) border-box; }
+  .aegis .price .amt { background: linear-gradient(135deg, #eef2f7 0%, #aab4c2 50%, #d6b46e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .aegis .plan-btn { border-color: #6d7682; color: #e6ebf2; }
+  .aegis .note-sm { color: var(--text-3); font-size: 12.5px; margin: 18px 0 0; }
   /* sections: a gold hairline draws open above each one, and its parts rise in as they scroll into view */
   section { position: relative; }
   section::before { content: ''; position: absolute; top: 46px; left: 50%; width: 220px; margin-left: -110px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .6; }
@@ -232,6 +238,7 @@
   .intro-on:not(.intro-skip) .art .cdl { animation-delay: calc(2.5s + var(--i) * 22ms); }
   .intro-on:not(.intro-skip) .art .trend { animation-delay: 3s; } .intro-on:not(.intro-skip) .art .head { animation-delay: 5.6s; } .intro-on:not(.intro-skip) h1 em { animation-delay: 3.8s; }
 
+  @media (max-width: 1020px) { .plans { grid-template-columns: 1fr; max-width: 560px; } }
   @media (max-width: 900px) {
     .grid, .steps { grid-template-columns: 1fr 1fr; }
     .calls { grid-template-columns: 1fr 1fr; } .calls div:nth-child(2) { border-right: 0; } .calls div:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
@@ -346,7 +353,7 @@
     <div class="wrap">
       <div class="sec-h">
         <p class="eyebrow">Membership</p>
-        <h2>Two ways in</h2>
+        <h2>Three ways in</h2>
         <p>The download is free. Pick a plan, pay on Stripe’s secure checkout, and your access key arrives by email.</p>
       </div>
       <div class="plans">
@@ -374,6 +381,20 @@
             <li><span>Background alerts across your whole watchlist</span></li>
           </ul>
           <a class="btn gold plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=ultra">Get Ultra · $100 a month</a>
+        </article>
+        <article class="pcard aegis">
+          <h3>AEGIS</h3>
+          <p class="for">Your trades, guarded</p>
+          <div class="price"><span class="amt">$1,000</span><span class="per">per month</span></div>
+          <ul class="feat">
+            <li><span>Everything in Ultra</span></li>
+            <li><span>Hand a crypto setup to AEGIS<small>It sizes the trade to the risk you set, buys on your own Coinbase account and places the stop loss and target there at once. You confirm every trade.</small></span></li>
+            <li><span>Daily loss limit, fee check and a kill switch</span></li>
+            <li><span>Paper autopilot<small>Trades every call with pretend money and keeps the honest record, fees included</small></span></li>
+            <li><span>Trade-only Coinbase key<small>AEGIS can’t withdraw, deposit or transfer. Your key stays encrypted on your PC.</small></span></li>
+          </ul>
+          <p class="note-sm">AEGIS manages risk; it doesn’t predict prices. Many trades still lose.</p>
+          <a class="btn plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=aegis">Get AEGIS · $1,000 a month</a>
         </article>
       </div>
       <p class="note" id="cancelNote" hidden>Checkout was cancelled. Nothing was charged.</p>
@@ -409,12 +430,12 @@
       </div>
       <div class="faq">
         <details><summary>Is this financial advice?</summary><p>No. EQUINOX TRADING is rule-based pattern detection for education and screening. It does not predict prices, and patterns fail often. The entry, stop and target levels are textbook levels for the pattern, not recommendations.</p></details>
-        <details><summary>Does it place trades or connect to my broker?</summary><p>No. It never places trades and has no access to any trading account. It only reads public price data.</p></details>
+        <details><summary>Does it place trades or connect to my broker?</summary><p>Pro and Ultra: no. They never place trades and have no access to any trading account; they only read public price data. AEGIS can trade on your own Coinbase account, and only after you confirm each trade. You connect a Coinbase API key with View and Trade permissions; AEGIS refuses any key that could withdraw, deposit or transfer money. The key is encrypted on your PC and never sent to us. The AEGIS autopilot only ever uses pretend money.</p></details>
         <details><summary>Does it read my TradingView charts?</summary><p>No. TradingView doesn’t let other apps read your charts, so EQUINOX TRADING follows the same markets with its own price feed. Pick the same symbol and timeframe in both.</p></details>
         <details><summary>How fresh are the prices?</summary><p>Crypto prices are live. Futures and index prices are delayed about 10 to 15 minutes, so they will lag a real-time futures chart. Use 15-minute bars or higher for those.</p></details>
         <details><summary>Which computers does it run on?</summary><p>Windows 10 and Windows 11. There is no Mac or phone version yet.</p></details>
         <details><summary>Can I use my key on more than one computer?</summary><p>One at a time. If you sign in on a second computer, EQUINOX TRADING asks whether to move your key there, and the first computer is signed out within a few minutes. Signing out on one computer frees the key for another straight away.</p></details>
-        <details><summary>How do I cancel or switch plan?</summary><p>On <a href="https://pay.equinoxtrading.net/manage">your subscription page</a>: enter the email you paid with and Stripe sends you a sign-in link. From there you can cancel, switch between Pro and Ultra, or change your card. A cancelled plan keeps working until the end of the month you paid for, then the key stops.</p></details>
+        <details><summary>How do I cancel or switch plan?</summary><p>On <a href="https://pay.equinoxtrading.net/manage">your subscription page</a>: enter the email you paid with and Stripe sends you a sign-in link. From there you can cancel, switch plan, or change your card. A cancelled plan keeps working until the end of the month you paid for, then the key stops.</p></details>
         <details><summary>I paid but didn’t get my key</summary><p>It usually arrives within a minute; check your spam folder. If you still can’t find it, email <a href="mailto:support@equinoxtrading.net">support@equinoxtrading.net</a> and we’ll send it again.</p></details>
         <details><summary>How do I stop or remove it?</summary><p>Closing the window leaves it running in the tray by the clock; right-click the tray icon and choose Quit. To remove it, delete the folder you extracted.</p></details>
       </div>
