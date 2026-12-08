@@ -177,6 +177,39 @@
   .aegis .price .amt { background: linear-gradient(135deg, #eef2f7 0%, #aab4c2 50%, #d6b46e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .aegis .plan-btn { border-color: #6d7682; color: #e6ebf2; }
   .aegis .note-sm { color: var(--text-3); font-size: 12.5px; margin: 18px 0 0; }
+  /* the AEGIS preview: a poster with a steel edge going round; the video plays in a lightbox only when asked */
+  .steel-text { font-style: italic; background: linear-gradient(135deg, #f6f8fb 0%, #b4bdca 38%, #6c7684 58%, #d9dfe7 78%, #d6b46e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+  .trailer { position: relative; display: block; width: 100%; max-width: 1040px; margin: 0 auto; padding: 0; border: 0; border-radius: 22px; aspect-ratio: 16 / 9; overflow: hidden; cursor: pointer; background: #050506; isolation: isolate; color: inherit; font: inherit;
+      box-shadow: 0 50px 140px -50px rgba(150,165,190,.45), 0 30px 80px -40px rgba(214,180,110,.25); }
+  .trailer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); filter: brightness(.86); transition: transform 1.4s cubic-bezier(.2,.8,.2,1), filter .6s ease; }
+  .trailer:hover img, .trailer:focus-visible img { transform: scale(1.055); filter: brightness(1); }
+  .trailer::before { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; padding: 1.5px; pointer-events: none;
+      background: conic-gradient(from var(--ang), rgba(201,210,222,.14), #eef2f7 9%, rgba(201,210,222,.14) 20%, rgba(214,180,110,.12) 50%, #d6b46e 59%, rgba(214,180,110,.12) 70%, rgba(201,210,222,.14));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: orbit 8s linear infinite; }
+  .trailer::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent 36%, rgba(255,255,255,.13) 48%, transparent 60%); transform: translateX(-120%); animation: tr-sweep 7s 1.2s ease-in-out infinite; }
+  @keyframes tr-sweep { 0%, 68% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  .tr-play { position: absolute; left: 30px; bottom: 26px; z-index: 4; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: rgba(10,10,12,.5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(240,244,250,.55); transition: transform .35s cubic-bezier(.2,.8,.2,1), background .3s ease; }
+  .tr-play::before { content: ''; position: absolute; inset: -12px; border-radius: 50%; border: 1px solid rgba(214,180,110,.7); animation: tr-ring 2.6s ease-out infinite; }
+  .tr-play svg { margin-left: 5px; filter: drop-shadow(0 2px 10px rgba(0,0,0,.5)); }
+  .trailer:hover .tr-play, .trailer:focus-visible .tr-play { transform: scale(1.08); background: rgba(214,180,110,.22); }
+  @keyframes tr-ring { from { transform: scale(.82); opacity: .95; } to { transform: scale(1.5); opacity: 0; } }
+  .tr-meta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 90px 34px 52px 132px; text-align: left; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--text); background: linear-gradient(transparent, rgba(0,0,0,.78)); }
+  .tr-meta span:last-child { color: var(--text-2); }
+  .tr-fine { text-align: center; color: var(--text-3); font-size: 12.5px; margin: 18px auto 0; max-width: 760px; }
+  .tr-link { display: inline-flex; align-items: center; gap: 9px; margin: 20px 0 0; padding: 0; border: 0; background: none; color: #e6ebf2; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; align-self: flex-start; }
+  .tr-link i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(201,210,222,.55); font-style: normal; transition: background .2s ease; }
+  .tr-link:hover { color: #fff; } .tr-link:hover i { background: rgba(201,210,222,.16); }
+  dialog.tr-dlg { padding: 0; border: 0; background: transparent; color: var(--text); width: min(1280px, 94vw, calc((100dvh - 190px) * 1.7778)); max-width: none; max-height: none; overflow: visible; }
+  dialog.tr-dlg::backdrop { background: rgba(3,3,4,.9); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  dialog.tr-dlg[open] { animation: tr-in .55s cubic-bezier(.2,.8,.2,1); }
+  @keyframes tr-in { from { opacity: 0; transform: translateY(14px) scale(.95); } }
+  .tr-dlg video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #000; box-shadow: 0 0 0 1px rgba(201,210,222,.28), 0 50px 160px -30px rgba(0,0,0,.95), 0 0 120px -40px rgba(201,210,222,.35); }
+  .tr-close { position: absolute; top: -52px; right: 0; width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.05); color: var(--text); font-size: 22px; line-height: 1; cursor: pointer; }
+  .tr-close:hover { background: rgba(255,255,255,.12); }
+  .tr-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; margin-top: 20px; }
+  .tr-cta a:not(.btn) { color: var(--text-2); font-size: 14px; }
+  .tr-dlg.done .tr-cta .btn { animation: tr-pulse 1.6s ease-in-out 2; }
+  @keyframes tr-pulse { 50% { box-shadow: 0 0 0 6px rgba(214,180,110,.18), 0 20px 50px -14px rgba(214,180,110,.95); } }
   /* sections: a gold hairline draws open above each one, and its parts rise in as they scroll into view */
   section { position: relative; }
   section::before { content: ''; position: absolute; top: 46px; left: 50%; width: 220px; margin-left: -110px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .6; }
@@ -245,6 +278,8 @@
     .nav nav { display: none; } .nav .btn { margin-left: auto; }
   }
   @media (max-width: 640px) {
+    .tr-play { width: 52px; height: 52px; left: 14px; bottom: 14px; } .tr-play::before { inset: -8px; } .tr-play svg { width: 19px; height: 19px; margin-left: 4px; }
+    .tr-meta { display: none; } .trailer { border-radius: 16px; }
     .grid, .steps, .plans, .calls { grid-template-columns: 1fr; }
     .calls div { border-right: 0; border-bottom: 1px solid var(--border); } .calls div:last-child { border-bottom: 0; }
     .hero { padding-top: 56px; } section { padding-top: 76px; } .wrap { padding: 0 20px; }
@@ -252,7 +287,7 @@
     .nav .btn.sm { padding: 8px 13px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .rise, .gold-text, h1 em, .featured .price .amt, .art .cdl, .art .trend, .art .head, .stage::before, .shot::after, .btn.gold::after, .pcard.featured { animation: none !important; }
+    .rise, .gold-text, h1 em, .featured .price .amt, .art .cdl, .art .trend, .art .head, .stage::before, .shot::after, .btn.gold::after, .pcard.featured, .trailer::before, .trailer::after, .tr-play::before, dialog.tr-dlg[open], .tr-dlg.done .tr-cta .btn { animation: none !important; }
     html { scroll-behavior: auto; } .card, .btn, .nav, details, summary::after { transition: none; }
     .dust { display: none; } .reveal, .sec-h.reveal .eyebrow { opacity: 1; transform: none; letter-spacing: .34em; transition: none; } section.lined::before { transform: none; transition: none; }
     details::details-content { transition: none; }
@@ -292,6 +327,7 @@
     </a>
     <nav aria-label="Sections">
       <a href="#features">Features</a>
+      <a href="#aegis">AEGIS</a>
       <a href="#membership">Membership</a>
       <a href="#install">Install</a>
       <a href="#faq">Questions</a>
@@ -349,6 +385,30 @@
     </div>
   </section>
 
+  <section id="aegis">
+    <div class="wrap">
+      <div class="sec-h">
+        <p class="eyebrow">New · AEGIS</p>
+        <h2>See AEGIS work <em class="steel-text">before you buy</em></h2>
+        <p>46 seconds: how AEGIS sizes a trade to the risk you set, protects it on Coinbase the moment it fills, and stops when your limits say so.</p>
+      </div>
+      <button class="trailer" type="button" data-trailer aria-label="Play the AEGIS preview: 46 seconds, with sound">
+        <img src="aegis-poster.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
+        <span class="tr-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 3.8v16.4a.8.8 0 0 0 1.2.7l13.4-8.2a.8.8 0 0 0 0-1.4L7.2 3.1A.8.8 0 0 0 6 3.8z" fill="#f6f8fb"/></svg></span>
+        <span class="tr-meta" aria-hidden="true"><span>Watch the preview · 0:46</span><span>Sound on</span></span>
+      </button>
+      <p class="tr-fine">A demo with example numbers. AEGIS manages risk; it doesn’t predict prices, and many trades lose.</p>
+    </div>
+    <dialog class="tr-dlg" id="trailerDlg" aria-label="AEGIS preview">
+      <button class="tr-close" type="button" aria-label="Close the preview">×</button>
+      <video controls playsinline preload="none" poster="aegis-poster.jpg">
+        <source src="aegis-trailer-720.mp4" type="video/mp4" media="(max-width: 900px)">
+        <source src="aegis-trailer.mp4" type="video/mp4">
+      </video>
+      <div class="tr-cta"><a class="btn gold" href="https://pay.equinoxtrading.net/checkout?plan=aegis">Get AEGIS · $1,000 a month</a><a href="#membership" data-close>Compare all plans</a></div>
+    </dialog>
+  </section>
+
   <section id="membership">
     <div class="wrap">
       <div class="sec-h">
@@ -393,6 +453,7 @@
             <li><span>Paper autopilot<small>Trades every call with pretend money and keeps the honest record, fees included</small></span></li>
             <li><span>Trade-only Coinbase key<small>AEGIS can’t withdraw, deposit or transfer. Your key stays encrypted on your PC.</small></span></li>
           </ul>
+          <button class="tr-link" type="button" data-trailer><i aria-hidden="true">▶</i>Watch the 46-second preview</button>
           <p class="note-sm">AEGIS manages risk; it doesn’t predict prices. Many trades still lose.</p>
           <a class="btn plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=aegis">Get AEGIS · $1,000 a month</a>
         </article>
@@ -551,6 +612,25 @@
     if (shot && !REDUCE) { cur.rx = 16; cur.sc = 0.93; } frame();
   })();
 
+  // The AEGIS preview: nothing loads until someone presses play; then it plays in a lightbox, with sound.
+  (function () {
+    var dlg = document.getElementById('trailerDlg'), v = dlg && dlg.querySelector('video'); if (!dlg || !v) return;
+    function open(e) {
+      e.preventDefault();
+      if (typeof dlg.showModal !== 'function') { location.href = 'aegis-trailer.mp4'; return; }      // very old browsers: just the file
+      dlg.classList.remove('done'); dlg.showModal(); try { v.currentTime = 0; } catch (err) { /* not loaded yet */ }
+      var p = v.play(); if (p && p.catch) p.catch(function () { /* the player's own button still works */ });
+    }
+    function shut() { v.pause(); if (dlg.open) dlg.close(); }                                  // pause first: the close event can arrive late
+    document.querySelectorAll('[data-trailer]').forEach(function (b) { b.addEventListener('click', open); });
+    dlg.addEventListener('cancel', function () { v.pause(); });                                 // Esc
+    dlg.addEventListener('close', function () { if (!dlg.open) v.pause(); });                 // unless it was opened again meanwhile
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) shut(); });             // a click on the dark backdrop
+    dlg.querySelector('.tr-close').addEventListener('click', shut);
+    dlg.querySelector('[data-close]').addEventListener('click', shut);
+    v.addEventListener('ended', function () { dlg.classList.add('done'); });
+  })();
+
   // A soft gold light that follows the pointer across the cards.
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) document.querySelectorAll('.card, .step, .pcard').forEach(function (el) {
     el.addEventListener('pointermove', function (e) { var r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
@@ -564,7 +644,7 @@
       es.forEach(function (e) { if (!e.isIntersecting) return; e.target.classList.add('in'); io.unobserve(e.target); });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
     document.querySelectorAll('main section').forEach(function (s) { s.classList.add('lined'); io.observe(s); });
-    ['.sec-h', '.calls', '.note', '.warn', '#install .cta-row', '.final h2', '.final .btn'].forEach(function (sel) { document.querySelectorAll(sel).forEach(function (el) { el.classList.add('reveal'); }); });
+    ['.sec-h', '.trailer', '.tr-fine', '.calls', '.note', '.warn', '#install .cta-row', '.final h2', '.final .btn'].forEach(function (sel) { document.querySelectorAll(sel).forEach(function (el) { el.classList.add('reveal'); }); });
     ['.grid > .card', '.plans > .pcard', '.steps > .step', '.faq > details'].forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el, k) { el.classList.add('reveal'); el.style.setProperty('--d', Math.min(k % 3 * 0.09 + (sel === '.faq > details' ? k * 0.04 : 0), 0.45).toFixed(2) + 's'); });
     });
