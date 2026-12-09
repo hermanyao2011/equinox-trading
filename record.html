@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEGIS public record · EQUINOX TRADING</title>
+<meta name="description" content="Every trade AEGIS has closed on its own, losses included, after fees.">
+<style>body{margin:0;background:#060607;color:#f2ede3;font:16px/1.7 system-ui,"Segoe UI",sans-serif}main{max-width:880px;margin:0 auto;padding:64px 24px 80px}
+a{color:#f0d9a0}.brand{letter-spacing:.32em;font:15px Georgia,serif;color:#d6b46e;text-transform:uppercase;text-decoration:none}
+h1{font:400 42px Georgia,"Palatino Linotype",serif;margin:26px 0 6px}h2{font:500 22px Georgia,serif;margin:40px 0 8px;color:#f0d9a0}
+.upd{color:#7d776c;font-size:14px}p,li{color:#cfc8bb}footer{margin-top:56px;padding-top:22px;border-top:1px solid #2a261f;font-size:14px;color:#7d776c}footer a{color:#a39d91}
+.state{display:inline-block;margin:6px 0 4px;padding:4px 12px;border-radius:999px;border:1px solid #2a261f;font-size:14px;color:#a39d91}.state.on{color:#2fb67c;border-color:rgba(47,182,124,.45)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border:1px solid #2a261f;border-radius:14px;margin:14px 0 6px;overflow:hidden}
+.stats div{padding:12px 14px;border-right:1px solid #2a261f}.stats div:last-child{border-right:0}.stats span{display:block;font-size:12px;color:#7d776c}.stats b{font-size:19px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0}th{font-weight:500;color:#7d776c;font-size:12px;text-align:right;padding:6px 0 6px 12px}td{text-align:right;padding:8px 0 8px 12px;border-top:1px solid #2a261f;color:#cfc8bb;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}.up{color:#2fb67c}.down{color:#ff6b6b}.wrap{overflow-x:auto}.muted{color:#7d776c}
+@media(max-width:640px){h1{font-size:34px}.stats b{font-size:17px}}</style></head>
+<body><main><a class="brand" href="./">EQUINOX TRADING</a><h1>AEGIS public record</h1>
+<p>Every trade AEGIS has closed on its own in the EQUINOX TRADING owner’s account, sent by the app automatically as it happened. Losing trades are included and nothing is removed. Results are percentages after Coinbase’s fees; dollar amounts are not shown.</p>
+<div id="now" class="upd">Loading…</div>
+<div id="out"></div>
+
+<h2>How AEGIS picks its trades</h2>
+<p>AEGIS watches 16 large coins on Coinbase. It buys one when its daily price closes above the highest close of the previous 55 days, and puts a stop on Coinbase at the lowest price of the last 20 days, raising it every day as that low rises. The trade ends when the stop is hit. Each coin gets an equal share of the money. Most trades end in small losses; the rule depends on a few large winners, and in falling markets it can go weeks without a trade.</p>
+<p class="muted">This is one account’s record, not a promise of results. Past results don’t predict future ones, and you can lose money. Paper results are hypothetical: they use live prices and Coinbase-sized fees, but no real money was traded. Not financial advice.</p>
+
+<footer><a href="./">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · <a href="mailto:support@equinoxtrading.net">support@equinoxtrading.net</a></footer>
+</main>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search), local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  var API = (local && q.get('api')) || 'https://pay.equinoxtrading.net';
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var pct = function (v) { return (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%'; };
+  var day = function (t) { return new Date(t).toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }); };
+  var price = function (v) { return v >= 100 ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v >= 1 ? v.toFixed(3) : v.toPrecision(4); };
+  var coin = function (p) { return String(p).replace('-USD', ''); };
+  // the account's path: each trade moves it by its share of the money AEGIS had when it bought (part), in the order trades closed
+  function stats(list) {
+    var eq = 1, peak = 1, dd = 0, won = 0, sum = 0;
+    list.forEach(function (t) { eq *= 1 + t.part; peak = Math.max(peak, eq); dd = Math.max(dd, 1 - eq / peak); if (t.ret > 0) won++; sum += t.ret; });
+    return { n: list.length, won: won, total: eq - 1, dd: dd, avg: list.length ? sum / list.length : 0, first: list.length ? Math.min.apply(null, list.map(function (t) { return t.opened; })) : null };
+  }
+  function section(title, mode, d) {
+    var trades = d.trades.filter(function (t) { return t.mode === mode; }), open = d.open.filter(function (p) { return p.mode === mode; });
+    if (!trades.length && !open.length) return null;
+    var box = el('section'); box.appendChild(el('h2', null, title));
+    var s = stats(trades), grid = el('div', 'stats');
+    [['Since', s.first ? day(s.first) : 'no trades closed yet'], ['Trades closed', String(s.n)], ['Won', s.n ? s.won + ' of ' + s.n : '–'],
+     ['Account result', s.n ? pct(s.total) : '–', s.total >= 0 ? 'up' : 'down'], ['Worst drop', s.n ? '−' + (s.dd * 100).toFixed(1) + '%' : '–'], ['Average trade', s.n ? pct(s.avg) : '–', s.avg >= 0 ? 'up' : 'down']]
+      .forEach(function (x) { var c = el('div'); c.appendChild(el('span', null, x[0])); c.appendChild(el('b', s.n ? x[2] || null : null, x[1])); grid.appendChild(c); });
+    box.appendChild(grid);
+    if (open.length) {
+      box.appendChild(el('p', null, 'Holding now:'));
+      var w = el('div', 'wrap'), t = el('table'), h = el('tr');
+      ['Coin', 'Bought', 'At', 'Stop now'].forEach(function (x) { h.appendChild(el('th', null, x)); }); t.appendChild(h);
+      open.forEach(function (p) { var r = el('tr'); [coin(p.product), day(p.opened), price(p.entry), price(p.stop)].forEach(function (x) { r.appendChild(el('td', null, x)); }); t.appendChild(r); });
+      w.appendChild(t); box.appendChild(w);
+    }
+    if (trades.length) {
+      var w2 = el('div', 'wrap'), t2 = el('table'), h2 = el('tr');
+      ['Coin', 'Bought', 'Sold', 'Bought at', 'Sold at', 'Result', 'On the account', 'Why it ended'].forEach(function (x) { h2.appendChild(el('th', null, x)); }); t2.appendChild(h2);
+      trades.slice().reverse().forEach(function (x) {
+        var r = el('tr');
+        r.appendChild(el('td', null, coin(x.product))); r.appendChild(el('td', null, day(x.opened))); r.appendChild(el('td', null, day(x.closed)));
+        r.appendChild(el('td', null, price(x.entry))); r.appendChild(el('td', null, price(x.exit)));
+        r.appendChild(el('td', x.ret >= 0 ? 'up' : 'down', pct(x.ret))); r.appendChild(el('td', x.part >= 0 ? 'up' : 'down', pct(x.part))); r.appendChild(el('td', 'muted', x.why === 'stop' && x.ret > 0 ? 'stop, after it had risen' : x.why || ''));
+        t2.appendChild(r);
+      });
+      w2.appendChild(t2); box.appendChild(w2);
+    }
+    return box;
+  }
+  fetch(API + '/record', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
+    d.trades = d.trades || []; d.open = d.open || [];
+    var now = $('now'); now.textContent = '';
+    now.appendChild(el('span', 'state' + (d.on ? ' on' : ''), d.on === 'real' ? '● AEGIS is on · real money' : d.on === 'paper' ? '● AEGIS is on · paper money' : 'AEGIS is off'));
+    if (d.updated) now.appendChild(el('span', null, '  Last heard from ' + new Date(d.updated).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })));
+    var out = $('out'), a = section('Real money', 'real', d), b = section('Paper money', 'paper', d);
+    if (a) out.appendChild(a);
+    if (b) out.appendChild(b);
+    if (!a && !b) out.appendChild(el('p', null, 'No trades yet. AEGIS waits for a coin to break out to a 55-day high; in a falling market that can take weeks. Every trade will appear here, win or lose.'));
+  }).catch(function () { $('now').textContent = 'The record couldn’t be loaded just now. Try again in a minute.'; });
+})();
+</script>
+</body></html>
