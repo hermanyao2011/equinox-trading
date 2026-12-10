@@ -30,8 +30,8 @@ p,li{color:var(--body)}
 .nav{position:sticky;top:0;z-index:20;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(6,6,7,.74);border-bottom:1px solid var(--border)}
 .nav .shell{display:flex;align-items:center;gap:24px;height:64px}
 .wordmark{font-family:var(--serif);font-size:17px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:12px;white-space:nowrap}
-.nav nav{display:flex;gap:24px;margin-left:auto}
-.nav nav a{color:var(--text-2);text-decoration:none;font-size:14px}.nav nav a:hover{color:var(--text)}
+.nav nav{display:flex;gap:22px;margin-left:auto}
+.nav nav a{color:var(--text-2);text-decoration:none;font-size:14px;white-space:nowrap}.nav nav a:hover{color:var(--text)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:13px 22px;font:650 15px var(--sans);letter-spacing:.03em;text-decoration:none;border:1px solid var(--border-strong);color:var(--gold-hi);background:rgba(255,255,255,.02);transition:transform .15s ease,box-shadow .2s ease,background .2s ease;cursor:pointer}
 .btn:hover{transform:translateY(-1px);background:rgba(214,180,110,.1);color:var(--gold-hi)}
 .btn.gold{background:var(--gold-grad);color:#17130a;border-color:transparent;box-shadow:0 16px 40px -16px rgba(214,180,110,.75)}
@@ -159,6 +159,22 @@ table.months td.mu{background:rgba(51,140,237,var(--a))}table.months td.md{backg
 table.months td[data-year]{font-weight:700;outline:1px solid #3a3326}
 table.months td.mu:hover,table.months td.md:hover,table.months td.m0:hover{outline:1px solid var(--text)}
 
+/* the wider 2025–2026 test (its markup is written by node tools/bench-2025.js page) */
+#wide2025 > p:first-of-type{color:var(--text-2);max-width:780px}
+#wide2025 > p:first-of-type b{color:var(--gold-hi);font-weight:600}
+#wide2025 h3{font:500 28px var(--serif);margin:44px 0 10px;color:var(--text)}
+#wide2025 .table-card{margin-top:6px}
+#wide2025 table.trades{font-size:13.5px}#wide2025 table.trades th{padding:11px 9px;font-size:11.5px}#wide2025 table.trades td{padding:10px 9px}#wide2025 table.trades th:first-child,#wide2025 table.trades td:first-child{padding-left:16px}#wide2025 table.trades th:last-child,#wide2025 table.trades td:last-child{padding-right:16px}
+#wide2025 table.trades td{color:var(--body)}#wide2025 table.trades td.up{color:var(--up)}#wide2025 table.trades td.down{color:var(--down)}
+.sizes{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:13px;background:var(--surface);margin:20px 0 4px}
+.sizes button{border:0;background:transparent;color:var(--text-2);font:600 14px var(--sans);padding:9px 16px;border-radius:9px;cursor:pointer;font-variant-numeric:tabular-nums;transition:background .2s,color .2s}
+.sizes button:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.sizes button[aria-pressed=true]{background:var(--gold-grad);color:#17130a}
+.w-chart{margin:18px 0 0}.w-chart figcaption{font-size:13px;color:var(--text-3);margin-bottom:8px}
+.w-bars{position:relative;height:250px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.w-bars svg{display:block;width:100%;height:100%}.w-bars text{fill:var(--text-3);font:11px var(--sans)}
+.w-list{margin:0;padding-left:20px}.w-list li{margin:4px 0}.w-list b.up{color:var(--up)}.w-list b.down{color:var(--down)}
+
 /* how it works */
 .steps{list-style:none;counter-reset:s;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;background:linear-gradient(180deg,#101012,#0a0a0b)}
@@ -175,8 +191,9 @@ table.months td.mu:hover,table.months td.md:hover,table.months td.m0:hover{outli
 footer{margin-top:72px;padding:30px 0 44px;border-top:1px solid var(--border);font-size:13.5px;color:var(--text-3)}
 footer a{color:var(--text-2)}
 
+@media(max-width:1040px){.nav nav{display:none}.nav .btn{margin-left:auto}}
 @media(max-width:940px){.stats{grid-template-columns:repeat(3,1fr)}.hero-grid,.guar{grid-template-columns:1fr}.hero-grid{gap:40px}.steps{grid-template-columns:1fr 1fr}.nav nav{display:none}.nav .btn{margin-left:auto}}
-@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.shell{padding:0 18px}.hero{padding:52px 0 44px}.sec{padding-top:64px}.wordmark{font-size:15px;letter-spacing:.24em}.nav .btn{display:none}
+@media(max-width:600px){.sizes button{padding:8px 11px;font-size:13px}.w-bars{height:210px}.stats{grid-template-columns:repeat(2,1fr)}.shell{padding:0 18px}.hero{padding:52px 0 44px}.sec{padding-top:64px}.wordmark{font-size:15px;letter-spacing:.24em}.nav .btn{display:none}
   .mode-block,.guar{padding:20px;border-radius:18px}.steps{grid-template-columns:1fr}.empty{grid-template-columns:1fr;justify-items:start}.radar{width:84px;height:84px}
   .bt-line{height:240px}.kpi b{font-size:20px}.stats b{font-size:19px}.mode-head .since{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.live::before,.radar::before,.pill.on i{animation:none}html{scroll-behavior:auto}}
@@ -192,6 +209,7 @@ footer a{color:var(--text-2)}
       <a href="#record">The record</a>
       <a href="#guarantee">Guarantee</a>
       <a href="#backtest">Backtest</a>
+      <a href="#wide2025">2025–26 test</a>
       <a href="#how">How it works</a>
     </nav>
     <a class="btn gold sm" href="mailto:support@equinoxtrading.net?subject=AEGIS%20invite">Ask for an invite</a>
@@ -294,6 +312,77 @@ footer a{color:var(--text-2)}
 <p class="muted">Since August 2022 the backtest made about 25% a year; if every stop had filled 2% below its price, about 16%. Hypothetical results have real limits: they are made with hindsight, risk no money, and can’t show how real fills, outages or your own choices would have changed things. No account is likely to match them.</p>
 </section>
 <!-- backtest:end -->
+</div>
+</div>
+
+<div class="sec" id="wide-wrap">
+<div class="shell reveal">
+<p class="eyebrow">A harder test</p>
+<!-- wide2025:start (written by node tools/bench-2025.js page; edit that, not this) -->
+<section id="wide2025">
+<h2>Wider test: 2025 to 2026</h2>
+<p>AEGIS’s rule, run on a much wider list than the 16 coins it trades: the 100 Coinbase coins with the most trading in December 2024, plus 32 futures markets, including the S&amp;P 500 (MES) and Nasdaq 100 (MNQ) micro contracts. January 1, 2025 to December 8, 2026, starting at $25,000, with $50,000, $150,000 and $500,000 alongside. The rules were fixed before any result was seen, and each was run once. <b>It lost money at every size.</b> AEGIS doesn’t trade futures or these other coins; this checks whether its rule holds up beyond them.</p>
+<div class="sizes" role="group" aria-label="Starting amount"><button type="button" data-size="0" aria-pressed="true">$25,000</button><button type="button" data-size="1" aria-pressed="false">$50,000</button><button type="button" data-size="2" aria-pressed="false">$150,000</button><button type="button" data-size="3" aria-pressed="false">$500,000</button></div>
+<div class="stats" id="w-tiles"><div><span>Ended at</span><b class="down">$15,303</b></div><div><span>Result</span><b class="down">−38.8%</b></div><div><span>Average a month</span><b class="down">−$417</b></div><div><span>Trades a month</span><b>6.7</b></div><div><span>Profit factor</span><b class="down">0.55</b></div><div><span>Largest drop</span><b class="down">−53%</b></div></div>
+<figure class="w-chart" aria-labelledby="w-cap">
+<figcaption id="w-cap">Profit or loss each month, in dollars, starting at <span id="w-start">$25,000</span>. December 2026 runs to the 8th.</figcaption>
+<div id="w-bars" class="w-bars" role="img" aria-label="Monthly profit or loss for each starting amount; it lost money at every size."></div>
+</figure>
+<script type="application/json" id="w-data">[{"start":25000,"label":"$25,000","tiles":[["Ended at","$15,303","down"],["Result","−38.8%","down"],["Average a month","−$417","down"],["Trades a month","6.7",""],["Profit factor","0.55","down"],["Largest drop","−53%","down"]],"mo":[["2025-01",-3520],["2025-02",-1107],["2025-03",-476],["2025-04",-998],["2025-05",-2521],["2025-06",-2307],["2025-07",599],["2025-08",-135],["2025-09",-1489],["2025-10",1255],["2025-11",149],["2025-12",-19],["2026-01",258],["2026-02",141],["2026-03",-269],["2026-04",0],["2026-05",-85],["2026-06",0],["2026-07",0],["2026-08",1300],["2026-09",4612],["2026-10",-4905],["2026-11",-182],["2026-12",0]]},{"start":50000,"label":"$50,000","tiles":[["Ended at","$30,641","down"],["Result","−38.7%","down"],["Average a month","−$832","down"],["Trades a month","7.2",""],["Profit factor","0.55","down"],["Largest drop","−53%","down"]],"mo":[["2025-01",-7040],["2025-02",-2213],["2025-03",-878],["2025-04",-1251],["2025-05",-5245],["2025-06",-4619],["2025-07",912],["2025-08",-37],["2025-09",-2973],["2025-10",2431],["2025-11",305],["2025-12",-41],["2026-01",448],["2026-02",5],["2026-03",-459],["2026-04",0],["2026-05",-294],["2026-06",0],["2026-07",0],["2026-08",2596],["2026-09",9137],["2026-10",-9778],["2026-11",-364],["2026-12",0]]},{"start":150000,"label":"$150,000","tiles":[["Ended at","$90,827","down"],["Result","−39.4%","down"],["Average a month","−$2,544","down"],["Trades a month","8.2",""],["Profit factor","0.56","down"],["Largest drop","−54%","down"]],"mo":[["2025-01",-21523],["2025-02",-7472],["2025-03",-690],["2025-04",-4716],["2025-05",-16741],["2025-06",-13035],["2025-07",1639],["2025-08",-204],["2025-09",-8941],["2025-10",6569],["2025-11",675],["2025-12",920],["2026-01",1285],["2026-02",-830],["2026-03",1911],["2026-04",-1660],["2026-05",-308],["2026-06",797],["2026-07",-369],["2026-08",6937],["2026-09",26258],["2026-10",-28598],["2026-11",-1080],["2026-12",0]]},{"start":500000,"label":"$500,000","tiles":[["Ended at","$310,975","down"],["Result","−37.8%","down"],["Average a month","−$8,125","down"],["Trades a month","10.9",""],["Profit factor","0.61","down"],["Largest drop","−52%","down"]],"mo":[["2025-01",-71045],["2025-02",-34581],["2025-03",6942],["2025-04",-11211],["2025-05",-64626],["2025-06",-39704],["2025-07",3251],["2025-08",-490],["2025-09",-16712],["2025-10",21184],["2025-11",-3912],["2025-12",1833],["2026-01",5048],["2026-02",2173],["2026-03",3106],["2026-04",-4886],["2026-05",-448],["2026-06",-1098],["2026-07",-5935],["2026-08",28477],["2026-09",82242],["2026-10",-87055],["2026-11",-3817],["2026-12",2240]]}]</script>
+<h3>Every size</h3>
+<div class="table-card"><div class="scroll"><table class="trades"><thead><tr><th scope="col">Start</th><th scope="col">Ended</th><th scope="col">2025</th><th scope="col">2026 so far</th><th scope="col">Largest drop</th><th scope="col">Trades a month</th><th scope="col">Average a month</th><th scope="col">Profit factor</th><th scope="col">Won</th><th scope="col">Months up</th></tr></thead>
+<tbody><tr><td>$25,000</td><td class="down">$15,303 (−39%)</td><td class="down">−42%</td><td class="up">+6%</td><td class="down">−53%</td><td>6.7</td><td class="down">−$417</td><td>0.55</td><td>17%</td><td>7 of 24</td></tr><tr><td>$50,000</td><td class="down">$30,641 (−39%)</td><td class="down">−41%</td><td class="up">+4%</td><td class="down">−53%</td><td>7.2</td><td class="down">−$832</td><td>0.55</td><td>17%</td><td>7 of 24</td></tr><tr><td>$150,000</td><td class="down">$90,827 (−39%)</td><td class="down">−42%</td><td class="up">+5%</td><td class="down">−54%</td><td>8.2</td><td class="down">−$2,544</td><td>0.56</td><td>19%</td><td>9 of 24</td></tr><tr><td>$500,000</td><td class="down">$310,975 (−38%)</td><td class="down">−42%</td><td class="up">+7%</td><td class="down">−52%</td><td>10.9</td><td class="down">−$8,125</td><td>0.61</td><td>23%</td><td>10 of 24</td></tr></tbody></table></div></div>
+<h3>Coins and futures</h3>
+<p>Coins lost money at every size (profit factor 0.55 to 0.56). Futures traded far less below $500,000: at $25,000, one contract with AEGIS’s stop often risked more than the 1% allowed ($250), so it took 5 futures trades in the whole test. At $500,000 it took 98, and they lost money too (profit factor 0.85).</p>
+<h3>Changing one thing, at $25,000</h3>
+<ul class="w-list"><li>Coin fees of 0.4% each way (a higher Coinbase volume tier): <b class="down">−32.4%</b>, profit factor 0.61, 6.8 trades a month.</li><li>No market filter: <b class="down">−68.6%</b>, profit factor 0.39, 10.4 trades a month.</li><li>Only AEGIS’s own 16 coins, same dates: <b class="down">−9.2%</b>, profit factor 0.72, 2.5 trades a month.</li></ul>
+<p class="muted">The last line starts with nothing held on January 1, 2025, so its 2025 differs a little from the backtest above.</p>
+<h3>What this test can’t show</h3>
+<ul class="w-list">
+<li>Two years is a short sample, and it was a poor stretch for buying breakouts in crypto.</li>
+<li>The list leaves out coins Coinbase delisted during 2025 and 2026; that flatters the result a little.</li>
+<li>Futures prices are the continuous front month, not adjusted for contract rolls, and margins are approximate.</li>
+<li>Futures need a futures broker; AEGIS works only with Coinbase. No money was traded in this test.</li>
+</ul>
+<script>
+(function () {
+  var src = document.getElementById('w-data'), host = document.getElementById('w-bars'); if (!src || !host) return;
+  var data = JSON.parse(src.textContent), at = 0, NS = 'http://www.w3.org/2000/svg';
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var mk = function (t, a) { var n = document.createElementNS(NS, t); for (var k in a) n.setAttribute(k, a[k]); return n; };
+  var usd = function (v) { return (v < 0 ? '−$' : '$') + Math.abs(Math.round(v)).toLocaleString('en-US'); };
+  var svg = mk('svg', {}); host.appendChild(svg);
+  function draw() {
+    var d = data[at], W = host.clientWidth, H = host.clientHeight; if (!W) return;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.textContent = '';
+    var PL = 64, PR = 14, PT = 16, PB = 26, vs = d.mo.map(function (m) { return m[1]; });
+    var hi = Math.max(0, Math.max.apply(null, vs)), lo = Math.min(0, Math.min.apply(null, vs)), pad = (hi - lo) * 0.08 || 1; hi += pad; lo -= pad;
+    var Y = function (v) { return PT + (H - PT - PB) * (hi - v) / (hi - lo); }, bw = (W - PL - PR) / d.mo.length;
+    [0, Math.max.apply(null, vs), Math.min.apply(null, vs)].forEach(function (v, i) {
+      if (i && (v === 0 || Math.abs(Y(v) - Y(0)) < 14)) return;
+      svg.appendChild(mk('line', { x1: PL, x2: W - PR, y1: Y(v), y2: Y(v), stroke: i ? '#1d1b17' : '#3a3326', 'stroke-dasharray': i ? '3 4' : '' }));
+      var t = mk('text', { x: PL - 8, y: Y(v) + 4, 'text-anchor': 'end' }); t.textContent = usd(v); svg.appendChild(t);
+    });
+    d.mo.forEach(function (m, i) {
+      var v = m[1], x = PL + i * bw + bw * 0.18, y = Math.min(Y(v), Y(0)), h = Math.max(1, Math.abs(Y(v) - Y(0))), mo = +m[0].slice(5) - 1;
+      var r = mk('rect', { x: x, y: y, width: Math.max(2, bw * 0.64), height: h, rx: 2, fill: v >= 0 ? '#2fb67c' : '#ff6b6b', 'fill-opacity': 0.85 });
+      var ti = mk('title', {}); ti.textContent = MON[mo] + ' ' + m[0].slice(0, 4) + ': ' + usd(v); r.appendChild(ti); svg.appendChild(r);
+      if (mo % (W < 560 ? 6 : 3) === 0) { var t = mk('text', { x: PL + i * bw + bw / 2, y: H - 8, 'text-anchor': 'middle' }); t.textContent = MON[mo] + (mo === 0 ? ' ' + m[0].slice(2, 4) : ''); svg.appendChild(t); }
+    });
+  }
+  function pick(i) {
+    at = i; var d = data[i], tiles = document.getElementById('w-tiles'); tiles.textContent = '';
+    d.tiles.forEach(function (x) { var c = document.createElement('div'), s = document.createElement('span'), b = document.createElement('b'); s.textContent = x[0]; b.textContent = x[1]; if (x[2]) b.className = x[2]; c.appendChild(s); c.appendChild(b); tiles.appendChild(c); });
+    document.getElementById('w-start').textContent = d.label;
+    document.querySelectorAll('#wide2025 .sizes button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.size === i)); });
+    draw();
+  }
+  document.querySelectorAll('#wide2025 .sizes button').forEach(function (b) { b.addEventListener('click', function () { pick(+b.dataset.size); }); });
+  window.addEventListener('resize', draw); draw();
+})();
+</script>
+</section>
+<!-- wide2025:end -->
 </div>
 </div>
 
