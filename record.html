@@ -2,42 +2,265 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AEGIS public record · EQUINOX TRADING</title>
 <meta name="description" content="Every trade AEGIS has closed on its own, losses included, after fees.">
-<style>body{margin:0;background:#060607;color:#f2ede3;font:16px/1.7 system-ui,"Segoe UI",sans-serif}main{max-width:880px;margin:0 auto;padding:64px 24px 80px}
-a{color:#f0d9a0}.brand{letter-spacing:.32em;font:15px Georgia,serif;color:#d6b46e;text-transform:uppercase;text-decoration:none}
-h1{font:400 42px Georgia,"Palatino Linotype",serif;margin:26px 0 6px}h2{font:500 22px Georgia,serif;margin:40px 0 8px;color:#f0d9a0}
-.upd{color:#7d776c;font-size:14px}p,li{color:#cfc8bb}footer{margin-top:56px;padding-top:22px;border-top:1px solid #2a261f;font-size:14px;color:#7d776c}footer a{color:#a39d91}
-.state{display:inline-block;margin:6px 0 4px;padding:4px 12px;border-radius:999px;border:1px solid #2a261f;font-size:14px;color:#a39d91}.state.on{color:#2fb67c;border-color:rgba(47,182,124,.45)}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0;border:1px solid #2a261f;border-radius:14px;margin:14px 0 6px;overflow:hidden}
-.stats div{padding:12px 14px;border-right:1px solid #2a261f}.stats div:last-child{border-right:0}.stats span{display:block;font-size:12px;color:#7d776c}.stats b{font-size:19px;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:12px 0}th{font-weight:500;color:#7d776c;font-size:12px;text-align:right;padding:6px 0 6px 12px}td{text-align:right;padding:8px 0 8px 12px;border-top:1px solid #2a261f;color:#cfc8bb;white-space:nowrap}
-th:first-child,td:first-child{text-align:left;padding-left:0}.up{color:#2fb67c}.down{color:#ff6b6b}.wrap{overflow-x:auto}.muted{color:#7d776c}
-h3{font:500 18px Georgia,serif;margin:30px 0 6px;color:#e8dcc0}
-.guar{border:1px solid #3a3326;border-radius:14px;padding:18px 20px;margin:28px 0 8px;background:rgba(214,180,110,.05)}.guar h2{margin-top:0}
-.guar form{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 4px}.guar label{font-size:14px;color:#a39d91}
-.guar input{background:#0d0d0f;color:#f2ede3;border:1px solid #3a3326;border-radius:8px;padding:7px 10px;font:inherit;color-scheme:dark}
-#gOut{margin:8px 0 0;font-size:15px}#gOut b{color:#f2ede3}
-.bt-chart{margin:18px 0 6px}.bt-chart figcaption{font-size:13px;color:#7d776c;margin-bottom:6px}
-.bt-line{position:relative;height:280px;border:1px solid #2a261f;border-radius:14px;outline:none}.bt-line:focus-visible{border-color:#d6b46e}
-.bt-line svg{display:block;width:100%;height:100%}.bt-line text{fill:#7d776c;font:11px system-ui,"Segoe UI",sans-serif}
-.bt-tip{position:absolute;top:8px;pointer-events:none;background:#121214;border:1px solid #2a261f;border-radius:8px;padding:6px 10px;font-size:13px;line-height:1.4;white-space:nowrap;display:none}
-.bt-tip b{display:block;color:#f2ede3;font-size:15px}.bt-tip span{color:#7d776c}
-table.months{border-collapse:separate;border-spacing:2px;font-size:12.5px;margin:8px 0}table.months th{padding:4px 6px;text-align:center}table.months th[scope=row]{text-align:left;color:#a39d91;font-size:12.5px;padding-left:0}
-table.months td{border:0;text-align:center;padding:6px 4px;min-width:42px;border-radius:4px;color:#f2ede3}
-table.months td.mu{background:rgba(51,140,237,var(--a))}table.months td.md{background:rgba(235,98,99,var(--a))}table.months td.m0{background:#1a1916;color:#7d776c}
-table.months td[data-year]{font-weight:600;outline:1px solid #2a261f}table.months td.mu:hover,table.months td.md:hover,table.months td.m0:hover{outline:1px solid #f2ede3}
-@media(max-width:640px){h1{font-size:34px}.stats b{font-size:17px}.bt-line{height:220px}}</style></head>
-<body><main><a class="brand" href="./">EQUINOX TRADING</a><h1>AEGIS public record</h1>
-<p>Every trade AEGIS has closed on its own in the EQUINOX TRADING owner’s account, sent by the app automatically as it happened. Losing trades are included and nothing is removed. Results are percentages after Coinbase’s fees; dollar amounts are not shown.</p>
-<div id="now" class="upd">Loading…</div>
-<div id="out"></div>
+<meta property="og:title" content="AEGIS public record · EQUINOX TRADING">
+<meta property="og:description" content="Every trade AEGIS has closed on its own, losses included, after fees.">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Crect x='7' y='14' width='4' height='11' fill='%23a8843f'/%3E%3Crect x='14' y='10' width='4' height='12' fill='%23d6b46e'/%3E%3Crect x='21' y='6' width='4' height='11' fill='%23f0d9a0'/%3E%3C/svg%3E">
+<script>if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className += ' js';</script>
+<style>
+:root{color-scheme:dark;--page:#060607;--surface:#0e0e10;--line:#24221d;--border:rgba(214,180,110,.14);--border-strong:rgba(214,180,110,.32);--text:#f2ede3;--body:#cfc8bb;--text-2:#a39d91;--text-3:#7d776c;--gold:#d6b46e;--gold-hi:#f0d9a0;--up:#2fb67c;--down:#ff6b6b;
+  --gold-grad:linear-gradient(135deg,#f3e2b3 0%,#d6b46e 45%,#a8843f 100%);--steel-grad:linear-gradient(135deg,#f6f8fb 0%,#b4bdca 38%,#6c7684 58%,#d9dfe7 78%,#d6b46e 100%);
+  --serif:"Cormorant Garamond","Bodoni MT",Didot,"Palatino Linotype","Book Antiqua",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--page);color:var(--text);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--gold);text-underline-offset:4px;text-decoration-color:rgba(214,180,110,.4)}a:hover{color:var(--gold-hi)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+::selection{background:rgba(214,180,110,.35)}
+p,li{color:var(--body)}
+.shell{max-width:1080px;margin:0 auto;padding:0 28px}
+.muted{color:var(--text-3)}.up{color:var(--up)}.down{color:var(--down)}
+.eyebrow{color:var(--gold);letter-spacing:.34em;text-transform:uppercase;font-size:12px;margin:0 0 14px}
+.steel-text{font-style:italic;background:var(--steel-grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes orbit{to{--ang:360deg}}
 
-<section class="guar" id="guarantee">
-<h2>The 90-day guarantee</h2>
-<p>If this record is down over your first 90 days of paid AEGIS, we refund your first AEGIS payment. It is measured here, on our own account, not on yours, so anyone can check it. It refunds the fee, not trading losses, and it is not a promise of profit. <a href="refunds.html#aegis">Full terms</a></p>
-<form id="gForm" onsubmit="return false"><label for="gDate">Your first AEGIS payment</label><input type="date" id="gDate" required></form>
-<div id="gOut" class="muted" aria-live="polite">Pick the date to see how the record did over your 90 days.</div>
+/* nav */
+.nav{position:sticky;top:0;z-index:20;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);background:rgba(6,6,7,.74);border-bottom:1px solid var(--border)}
+.nav .shell{display:flex;align-items:center;gap:24px;height:64px}
+.wordmark{font-family:var(--serif);font-size:17px;letter-spacing:.32em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.nav nav{display:flex;gap:24px;margin-left:auto}
+.nav nav a{color:var(--text-2);text-decoration:none;font-size:14px}.nav nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;padding:13px 22px;font:650 15px var(--sans);letter-spacing:.03em;text-decoration:none;border:1px solid var(--border-strong);color:var(--gold-hi);background:rgba(255,255,255,.02);transition:transform .15s ease,box-shadow .2s ease,background .2s ease;cursor:pointer}
+.btn:hover{transform:translateY(-1px);background:rgba(214,180,110,.1);color:var(--gold-hi)}
+.btn.gold{background:var(--gold-grad);color:#17130a;border-color:transparent;box-shadow:0 16px 40px -16px rgba(214,180,110,.75)}
+.btn.gold:hover{box-shadow:0 20px 50px -14px rgba(214,180,110,.95);color:#17130a}
+.btn.sm{padding:9px 16px;font-size:14px;border-radius:10px}
+.nav .btn{flex:none}
+
+/* hero */
+.hero{position:relative;padding:76px 0 64px;background:radial-gradient(1000px 560px at 18% -12%,#211a10 0%,#0b0a0a 56%,var(--page) 100%);border-bottom:1px solid var(--border);overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(214,180,110,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(214,180,110,.055) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 78% 45%,#000 0%,transparent 72%);mask-image:radial-gradient(ellipse 60% 70% at 78% 45%,#000 0%,transparent 72%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+h1{font:400 clamp(44px,6.4vw,70px)/1.02 var(--serif);margin:0 0 20px;letter-spacing:.005em;text-wrap:balance}
+.lede{color:var(--text-2);font-size:18px;max-width:540px;margin:0 0 24px;text-wrap:pretty}
+.proof{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:8px}
+.proof li{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;background:rgba(255,255,255,.015)}
+.proof svg{color:var(--gold);flex:none}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* the live card: steel and gold, with an edge going round */
+.live{position:relative;border-radius:22px;padding:24px;border:1px solid #2a2e35;background:radial-gradient(500px 260px at 100% 0%,rgba(200,210,224,.07),transparent 60%),linear-gradient(180deg,#121417,#0b0c0e);box-shadow:0 50px 120px -60px rgba(150,165,190,.45),0 30px 80px -50px rgba(214,180,110,.3)}
+.live::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;pointer-events:none;background:conic-gradient(from var(--ang),rgba(201,210,222,.08),#eef2f7 9%,rgba(201,210,222,.08) 20%,rgba(214,180,110,.08) 50%,#d6b46e 59%,rgba(214,180,110,.08) 70%,rgba(201,210,222,.08));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 9s linear infinite}
+.live-top{display:flex;align-items:center;gap:12px}
+.live-top .name{font:600 14px var(--sans);letter-spacing:.34em;color:#e6ebf2}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;border:1px solid #2f3238;font-size:13px;color:var(--text-2);white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#5d5a52}
+.pill.on{color:#86e3b8;border-color:rgba(47,182,124,.42);background:rgba(47,182,124,.08)}
+.pill.on i{background:var(--up);animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(47,182,124,.6)}70%{box-shadow:0 0 0 9px rgba(47,182,124,0)}100%{box-shadow:0 0 0 0 rgba(47,182,124,0)}}
+.heard{font-size:13px;color:var(--text-3);margin:8px 0 18px;min-height:21px}
+.live-mode{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#aab4c2;margin:0 0 10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:12px 14px;min-width:0}
+.kpi span{display:block;font-size:12px;color:var(--text-3)}
+.kpi b{display:block;font:600 24px/1.3 var(--sans);font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi b.txt{font-size:16px;line-height:36px}
+.live-note{font-size:13.5px;color:var(--text-2);margin:16px 0 0;line-height:1.55}
+
+/* sections */
+.sec{padding:88px 0 0}
+h2{font:400 clamp(32px,4.4vw,44px)/1.08 var(--serif);margin:0 0 10px;color:var(--text);text-wrap:balance}
+.sub{color:var(--text-2);max-width:640px;margin:0 0 26px}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* tiles (the record's and the backtest's) */
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:16px 0}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.stats span{display:block;font-size:12px;color:var(--text-3)}
+.stats b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:2px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats b.up{color:var(--up)}.stats b.down{color:var(--down)}
+
+/* the record */
+.loading{color:var(--text-3);padding:28px 0}
+.mode-block{border:1px solid var(--line);border-radius:22px;padding:26px;background:linear-gradient(180deg,#0f0f11,#0a0a0b);margin:0 0 22px}
+.mode-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mode-head h3{font:500 26px var(--serif);margin:0;color:var(--text)}
+.tag{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:6px 10px;border:1px solid}
+.tag.real{color:var(--gold-hi);border-color:rgba(214,180,110,.45);background:rgba(214,180,110,.07)}
+.tag.paper{color:#cfd6e0;border-color:#4a525d;background:rgba(200,210,224,.05)}
+.mode-head .since{margin-left:auto;font-size:13px;color:var(--text-3)}
+h4{font:600 12px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);margin:26px 0 10px}
+.path{position:relative;height:170px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.012)}
+.path svg,.bt-line svg{display:block;width:100%;height:100%}
+.path text,.bt-line text{fill:var(--text-3);font:11px var(--sans)}
+.holds{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.hold{border:1px solid rgba(214,180,110,.28);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(214,180,110,.07),rgba(214,180,110,0))}
+.hold dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:12px 0 0;font-size:13.5px}
+.hold dt{color:var(--text-3)}.hold dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;color:var(--body)}
+.coin{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--text)}
+.coin i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--sans);font-style:normal;color:#141210;background:hsl(var(--h) 38% 66%);flex:none}
+.table-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.01)}
+.scroll{overflow-x:auto}
+table.trades{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.trades th{font-weight:500;color:var(--text-3);font-size:12px;text-align:right;padding:12px 12px;background:rgba(255,255,255,.025);white-space:nowrap}
+table.trades td{text-align:right;padding:10px 12px;border-top:1px solid rgba(255,255,255,.05);color:var(--body);white-space:nowrap}
+table.trades th:first-child,table.trades td:first-child{text-align:left;padding-left:16px}table.trades th:last-child,table.trades td:last-child{padding-right:16px}
+table.trades tbody tr:hover td{background:rgba(214,180,110,.035)}
+table.trades td.up{color:var(--up)}table.trades td.down{color:var(--down)}table.trades td.muted{color:var(--text-3)}
+.res{display:inline-block;min-width:68px;text-align:center;padding:3px 8px;border-radius:7px;font-weight:600}
+.res.up{background:rgba(47,182,124,.13)}.res.down{background:rgba(255,107,107,.1)}
+.more{display:block;width:100%;padding:13px;border:0;border-top:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--gold-hi);font:600 14px var(--sans);cursor:pointer}
+.more:hover{background:rgba(214,180,110,.08)}
+.empty{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;border:1px dashed rgba(214,180,110,.3);border-radius:22px;padding:30px;background:rgba(214,180,110,.025)}
+.empty h3{font:500 26px var(--serif);margin:0 0 6px}
+.empty p{margin:0;color:var(--text-2);max-width:560px}
+.radar{position:relative;width:112px;height:112px;border-radius:50%;border:1px solid rgba(214,180,110,.35);background:radial-gradient(circle,transparent 0 21px,rgba(214,180,110,.2) 22px 23px,transparent 24px 42px,rgba(214,180,110,.2) 43px 44px,transparent 45px);overflow:hidden}
+.radar::before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(214,180,110,.45),rgba(214,180,110,0) 28%);animation:sweep 3.2s linear infinite}
+.radar::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--gold-hi);box-shadow:0 0 12px var(--gold)}
+@keyframes sweep{to{transform:rotate(360deg)}}
+
+/* the guarantee */
+.guar{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:start;border-radius:24px;padding:36px;border:1px solid rgba(214,180,110,.3);background:radial-gradient(600px 300px at 0% 0%,rgba(214,180,110,.1),transparent 60%),linear-gradient(180deg,#121110,#0b0a0a)}
+.guar h2{margin-top:2px}
+.shield{width:52px;height:52px;margin:0 0 18px}
+.guar-tool{border:1px solid var(--line);border-radius:18px;padding:22px;background:rgba(0,0,0,.35)}
+.guar-tool label{display:block;font-size:13px;color:var(--text-2);margin:0 0 8px}
+.guar-tool input{width:100%;background:#0d0d0f;color:var(--text);border:1px solid #3a3326;border-radius:10px;padding:11px 12px;font:inherit;color-scheme:dark}
+.guar-tool input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(214,180,110,.18)}
+#gOut{margin:16px 0 0;font-size:15px;color:var(--text-2);line-height:1.55}
+#gOut b{color:var(--text)}#gOut b.up{color:var(--up)}#gOut b.down{color:var(--down)}
+#gOut > div + div{margin-top:8px}
+.verdict{display:inline-block;margin:0 0 10px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:7px 12px;border:1px solid}
+.verdict.yes{color:#86e3b8;border-color:rgba(47,182,124,.45);background:rgba(47,182,124,.1)}
+.verdict.no{color:var(--text-2);border-color:#3a3833;background:rgba(255,255,255,.03)}
+.verdict.wait{color:var(--gold-hi);border-color:rgba(214,180,110,.45);background:rgba(214,180,110,.08)}
+.bar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:12px 0 4px}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--gold-grad)}
+
+/* the backtest (its markup is written by tools/make-record-backtest.js) */
+#backtest > p:first-of-type{color:var(--text-2);max-width:760px}
+#backtest > p:first-of-type b{color:var(--gold-hi);font-weight:600}
+#backtest h3{font:500 28px var(--serif);margin:44px 0 6px;color:var(--text)}
+.bt-chart{margin:22px 0 6px}
+.bt-chart figcaption{font-size:13px;color:var(--text-3);margin-bottom:8px}
+.bt-line{position:relative;height:320px;border:1px solid var(--line);border-radius:18px;outline:none;background:radial-gradient(700px 240px at 50% 0%,rgba(214,180,110,.05),transparent 70%),var(--surface)}
+.bt-line:focus-visible{border-color:var(--gold)}
+.bt-tip{position:absolute;top:10px;pointer-events:none;background:rgba(18,18,20,.94);border:1px solid #3a3326;border-radius:10px;padding:7px 11px;font-size:13px;line-height:1.4;white-space:nowrap;display:none;box-shadow:0 12px 30px -12px rgba(0,0,0,.8)}
+.bt-tip b{display:block;color:var(--text);font-size:15px}.bt-tip span{color:var(--text-3)}
+#backtest .wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:10px}
+table.months{width:100%;min-width:720px;border-collapse:separate;border-spacing:3px;font-size:12.5px;font-variant-numeric:tabular-nums}
+table.months th{padding:4px 6px;text-align:center;font-weight:500;color:var(--text-3);font-size:11.5px}
+table.months th[scope=row]{text-align:left;color:var(--text-2);font-size:12.5px;padding-left:6px}
+table.months td{border:0;text-align:center;padding:7px 4px;min-width:44px;border-radius:6px;color:var(--text);transition:outline-color .15s}
+table.months td.mu{background:rgba(51,140,237,var(--a))}table.months td.md{background:rgba(235,98,99,var(--a))}table.months td.m0{background:#151412;color:#5f5a51}
+table.months td[data-year]{font-weight:700;outline:1px solid #3a3326}
+table.months td.mu:hover,table.months td.md:hover,table.months td.m0:hover{outline:1px solid var(--text)}
+
+/* how it works */
+.steps{list-style:none;counter-reset:s;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps li{counter-increment:s;position:relative;border:1px solid var(--line);border-radius:18px;padding:22px 20px 20px;background:linear-gradient(180deg,#101012,#0a0a0b)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:400 34px/1 var(--serif);background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 14px}
+.steps b{display:block;font-size:16px;color:var(--text);margin:0 0 6px}
+.steps p{margin:0;font-size:14.5px;color:var(--text-2)}
+.profile{margin:22px 0 0;max-width:820px}
+.invite{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:34px 0 0;padding:24px 28px;border-radius:20px;border:1px solid #2a2e35;background:linear-gradient(120deg,rgba(200,210,224,.06),rgba(214,180,110,.06))}
+.invite p{margin:0;color:var(--text-2);max-width:560px}
+.invite b{font:500 24px var(--serif);color:var(--text);display:block}
+.fine{border-top:1px solid var(--line);padding:26px 0 0;font-size:13.5px;color:var(--text-3);max-width:860px}
+.fine p{color:var(--text-3);margin:0}
+
+footer{margin-top:72px;padding:30px 0 44px;border-top:1px solid var(--border);font-size:13.5px;color:var(--text-3)}
+footer a{color:var(--text-2)}
+
+@media(max-width:940px){.stats{grid-template-columns:repeat(3,1fr)}.hero-grid,.guar{grid-template-columns:1fr}.hero-grid{gap:40px}.steps{grid-template-columns:1fr 1fr}.nav nav{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.shell{padding:0 18px}.hero{padding:52px 0 44px}.sec{padding-top:64px}.wordmark{font-size:15px;letter-spacing:.24em}.nav .btn{display:none}
+  .mode-block,.guar{padding:20px;border-radius:18px}.steps{grid-template-columns:1fr}.empty{grid-template-columns:1fr;justify-items:start}.radar{width:84px;height:84px}
+  .bt-line{height:240px}.kpi b{font-size:20px}.stats b{font-size:19px}.mode-head .since{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.live::before,.radar::before,.pill.on i{animation:none}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header class="nav">
+  <div class="shell">
+    <a class="wordmark gold-text" href="./" aria-label="EQUINOX TRADING home">
+      <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="5" height="13" rx="1" fill="#a8843f"/><rect x="13.5" y="8" width="5" height="14" rx="1" fill="#d6b46e"/><rect x="22" y="3" width="5" height="13" rx="1" fill="#f0d9a0"/></svg>
+      EQUINOX TRADING
+    </a>
+    <nav aria-label="On this page">
+      <a href="#record">The record</a>
+      <a href="#guarantee">Guarantee</a>
+      <a href="#backtest">Backtest</a>
+      <a href="#how">How it works</a>
+    </nav>
+    <a class="btn gold sm" href="mailto:support@equinoxtrading.net?subject=AEGIS%20invite">Ask for an invite</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="shell hero-grid">
+    <div>
+      <p class="eyebrow">AEGIS · Public record</p>
+      <h1>Every trade, <em class="steel-text">in the open.</em></h1>
+      <p class="lede">Every trade AEGIS has closed on its own in the EQUINOX TRADING owner’s account, sent by the app automatically as it happened. Losing trades are included and nothing is removed.</p>
+      <ul class="proof">
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sent by the app, automatically</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Losses included, nothing removed</li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>After Coinbase’s fees</li>
+      </ul>
+      <div class="cta-row"><a class="btn gold" href="#record">See the trades</a><a class="btn" href="#guarantee">Check the 90-day guarantee</a></div>
+    </div>
+    <aside class="live" aria-label="AEGIS right now">
+      <div class="live-top">
+        <svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="stl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6f8fb"/><stop offset=".55" stop-color="#8a94a2"/><stop offset="1" stop-color="#d6b46e"/></linearGradient></defs><path d="M12 2.2 4.2 5.1v6.1c0 5 3.3 9.2 7.8 10.6 4.5-1.4 7.8-5.6 7.8-10.6V5.1L12 2.2z" fill="none" stroke="url(#stl)" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.2 12.4l2.6 2.6 5-5.2" fill="none" stroke="#d6b46e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="name">AEGIS</span>
+        <span id="pill" class="pill" role="status"><i></i>Loading…</span>
+      </div>
+      <div id="heard" class="heard"></div>
+      <p id="liveMode" class="live-mode">The record</p>
+      <div class="kpis">
+        <div class="kpi"><span>Trades closed</span><b id="kN">–</b></div>
+        <div class="kpi"><span>Won</span><b id="kWon">–</b></div>
+        <div class="kpi"><span>Account result</span><b id="kRes">–</b></div>
+        <div class="kpi"><span>Holding now</span><b id="kHold" class="txt">–</b></div>
+      </div>
+      <p id="liveNote" class="live-note" hidden></p>
+    </aside>
+  </div>
 </section>
 
+<section class="sec" id="record">
+  <div class="shell reveal">
+    <p class="eyebrow">Live from the app</p>
+    <h2>The record</h2>
+    <p class="sub">Each trade is sent by the app the moment it closes. Results are percentages after Coinbase’s fees; dollar amounts are not shown.</p>
+    <div id="out"><div class="loading">Loading the record…</div></div>
+  </div>
+</section>
+
+<section class="sec" id="guarantee">
+  <div class="shell reveal">
+    <div class="guar">
+      <div>
+        <svg class="shield" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e2b3"/><stop offset=".5" stop-color="#d6b46e"/><stop offset="1" stop-color="#a8843f"/></linearGradient></defs><path d="M12 2.2 4.2 5.1v6.1c0 5 3.3 9.2 7.8 10.6 4.5-1.4 7.8-5.6 7.8-10.6V5.1L12 2.2z" fill="rgba(214,180,110,.08)" stroke="url(#gld)" stroke-width="1.3" stroke-linejoin="round"/><text x="12" y="14.6" text-anchor="middle" font-family="Georgia,serif" font-size="6.4" fill="#f0d9a0">90</text></svg>
+        <p class="eyebrow">Our promise</p>
+        <h2>The 90-day guarantee</h2>
+        <p>If this record is down over your first 90 days of paid AEGIS, we refund your first AEGIS payment. It is measured here, on our own account, not on yours, so anyone can check it. It refunds the fee, not trading losses, and it is not a promise of profit. <a href="refunds.html#aegis">Full terms</a></p>
+      </div>
+      <div class="guar-tool">
+        <label for="gDate">Your first AEGIS payment</label>
+        <input type="date" id="gDate" required>
+        <div id="gOut" aria-live="polite">Pick the date to see how the record did over your 90 days.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sec" id="bt">
+<div class="shell reveal">
+<p class="eyebrow">The rule, replayed</p>
 <!-- backtest:start (written by tools/make-record-backtest.js; edit that, not this) -->
 <section id="backtest">
 <h2>Backtest: 2016 to 2026</h2>
@@ -71,14 +294,39 @@ table.months td[data-year]{font-weight:600;outline:1px solid #2a261f}table.month
 <p class="muted">Since August 2022 the backtest made about 25% a year; if every stop had filled 2% below its price, about 16%. Hypothetical results have real limits: they are made with hindsight, risk no money, and can’t show how real fills, outages or your own choices would have changed things. No account is likely to match them.</p>
 </section>
 <!-- backtest:end -->
+</div>
+</div>
 
-<h2>How AEGIS picks its trades</h2>
-<p>AEGIS watches 16 large coins on Coinbase. It buys one when its daily price closes above the highest close of the previous 55 days, as long as Bitcoin's last daily close is above its average of the last 200 days (in a falling market it buys nothing new), and puts a stop on Coinbase at the lowest price of the last 20 days, but never more than 10% below its buy price, raising it every day as that low rises. The trade ends when the stop is hit. Each coin gets an equal share of the money. Most trades end in small losses; the rule depends on a few large winners, and in falling markets it can go weeks or months without a trade.</p>
-<p><b>Performance profile:</b> designed around smaller losses and larger winners. In <a href="#backtest">the backtest above</a>, about 1 trade in 3 won, and the average winner was about 7 times the average loser (about 4 times since August 2022). The trades at the top of this page are the real record.</p>
-<p class="muted">This is one account’s record, not a promise of results. Past results don’t predict future ones, and you can lose money. Paper results are hypothetical: they use live prices and Coinbase-sized fees, but no real money was traded. Not financial advice.</p>
+<section class="sec" id="how">
+  <div class="shell reveal">
+    <p class="eyebrow">The rule</p>
+    <h2>How AEGIS picks its trades</h2>
+    <ol class="steps">
+      <li><b>Watches 16 large coins</b><p>On Coinbase, one finished daily close at a time. It follows fixed rules; it doesn’t predict prices.</p></li>
+      <li><b>Buys a 55-day breakout</b><p>When a coin’s daily close beats the highest close of the previous 55 days, and only while Bitcoin’s last daily close is above its 200-day average. In a falling market it buys nothing new.</p></li>
+      <li><b>Sizes by risk</b><p>Each trade is sized so that if its first stop is hit it loses about 1% of the money, with at most 25% in one coin. When several break out together, the strongest 90-day riser goes first.</p></li>
+      <li><b>Protects it on Coinbase</b><p>A stop at the lowest price of the last 20 days, never more than 10% below the buy, raised every day as that low rises. The trade ends when the stop is hit, or at a take-profit set at 4 times the buy price.</p></li>
+    </ol>
+    <p class="profile"><b>Performance profile:</b> designed around smaller losses and larger winners. Most trades end in small losses; the rule depends on a few large winners, and in falling markets it can go weeks or months without a trade. In <a href="#backtest">the backtest above</a>, about 1 trade in 3 won, and the average winner was about 7 times the average loser (about 4 times since August 2022). The trades at the top of this page are the real record.</p>
+    <div class="invite">
+      <div><b>AEGIS is invite only.</b><p>It trades on your own Coinbase account and can’t withdraw, deposit or transfer money.</p></div>
+      <div class="cta-row"><a class="btn gold" href="mailto:support@equinoxtrading.net?subject=AEGIS%20invite">Ask for an invite</a><a class="btn" href="./#membership">Compare plans</a></div>
+    </div>
+  </div>
+</section>
 
-<footer><a href="./">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · <a href="mailto:support@equinoxtrading.net">support@equinoxtrading.net</a></footer>
+<section class="sec">
+  <div class="shell">
+    <div class="fine"><p>This is one account’s record, not a promise of results. Past results don’t predict future ones, and you can lose money. Paper results are hypothetical: they use live prices and Coinbase-sized fees, but no real money was traded. Not financial advice.</p></div>
+  </div>
+</section>
 </main>
+
+<footer>
+  <div class="shell">
+    <a href="./">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · <a href="mailto:support@equinoxtrading.net">support@equinoxtrading.net</a>
+  </div>
+</footer>
 <script>
 (function () {
   'use strict';
@@ -86,61 +334,169 @@ table.months td[data-year]{font-weight:600;outline:1px solid #2a261f}table.month
   var API = (local && q.get('api')) || 'https://pay.equinoxtrading.net';
   var $ = function (id) { return document.getElementById(id); };
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  var NS = 'http://www.w3.org/2000/svg';
+  var mk = function (tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; };
   var pct = function (v) { return (v >= 0 ? '+' : '−') + Math.abs(v * 100).toFixed(1) + '%'; };
   var day = function (t) { return new Date(t).toLocaleDateString([], { year: 'numeric', month: 'short', day: 'numeric' }); };
   var price = function (v) { return v >= 100 ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v >= 1 ? v.toFixed(3) : v.toPrecision(4); };
   var coin = function (p) { return String(p).replace('-USD', ''); };
+  var DAY = 864e5;
+
+  // sections fade in as they come into view (only when motion is welcome; see the script in <head>)
+  if (document.documentElement.classList.contains('js')) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (n) { io.observe(n); });
+  }
+
+  function ago(t) {
+    var s = (Date.now() - t) / 1000;
+    if (s < 90) return 'just now';
+    if (s < 90 * 60) return Math.round(s / 60) + ' minutes ago';
+    if (s < 36 * 3600) return Math.round(s / 3600) + ' hours ago';
+    return Math.round(s / 86400) + ' days ago';
+  }
+  function coinTag(p) {
+    var c = coin(p), w = el('span', 'coin'), i = el('i', null, c.charAt(0)), h = 0;
+    for (var k = 0; k < c.length; k++) h = (h * 31 + c.charCodeAt(k)) % 360;
+    i.style.setProperty('--h', h); i.setAttribute('aria-hidden', 'true');
+    w.appendChild(i); w.appendChild(document.createTextNode(c)); return w;
+  }
+
   // the account's path: each trade moves it by its share of the money AEGIS had when it bought (part), in the order trades closed
   function stats(list) {
     var eq = 1, peak = 1, dd = 0, won = 0, sum = 0;
     list.forEach(function (t) { eq *= 1 + t.part; peak = Math.max(peak, eq); dd = Math.max(dd, 1 - eq / peak); if (t.ret > 0) won++; sum += t.ret; });
     return { n: list.length, won: won, total: eq - 1, dd: dd, avg: list.length ? sum / list.length : 0, first: list.length ? Math.min.apply(null, list.map(function (t) { return t.opened; })) : null };
   }
+
+  // a small line of that path, one step per closed trade
+  function pathChart(list) {
+    var L = list.slice().sort(function (a, b) { return a.closed - b.closed; }), eq = 1;
+    var pts = [[Math.min.apply(null, L.map(function (t) { return t.opened; })), 0, null]];
+    L.forEach(function (t) { eq *= 1 + t.part; pts.push([t.closed, eq - 1, t]); });
+    var host = el('div', 'path'), svg = document.createElementNS(NS, 'svg'); host.appendChild(svg);
+    host.setAttribute('role', 'img'); host.setAttribute('aria-label', 'The account over ' + L.length + ' closed trades, ending at ' + pct(eq - 1) + '.');
+    var uid = 'pf' + Math.random().toString(36).slice(2, 8);
+    function draw() {
+      var W = host.clientWidth, H = host.clientHeight; if (!W) return;
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.textContent = '';
+      var PL = 52, PR = 16, PT = 14, PB = 24, t0 = pts[0][0], t1 = Math.max(pts[pts.length - 1][0], t0 + DAY);
+      var vs = pts.map(function (p) { return p[1]; }), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs);
+      var lo = Math.min(0, mn), hi = Math.max(0, mx), pad = (hi - lo) * 0.14 || 0.02; lo -= pad; hi += pad;
+      var X = function (t) { return PL + (W - PL - PR) * (t - t0) / (t1 - t0); }, Y = function (v) { return PT + (H - PT - PB) * (1 - (v - lo) / (hi - lo)); };
+      var defs = mk('defs', {}), g = mk('linearGradient', { id: uid, x1: 0, y1: 0, x2: 0, y2: 1 });
+      g.appendChild(mk('stop', { offset: 0, 'stop-color': '#d6b46e', 'stop-opacity': 0.28 })); g.appendChild(mk('stop', { offset: 1, 'stop-color': '#d6b46e', 'stop-opacity': 0 }));
+      defs.appendChild(g); svg.appendChild(defs);
+      [0, mx > 0.001 ? mx : null, mn < -0.001 ? mn : null].forEach(function (v) {
+        if (v == null || (v !== 0 && Math.abs(Y(v) - Y(0)) < 16)) return;
+        svg.appendChild(mk('line', { x1: PL, x2: W - PR, y1: Y(v), y2: Y(v), stroke: v === 0 ? '#3a3326' : '#1d1b17', 'stroke-width': 1, 'stroke-dasharray': v === 0 ? '' : '3 4' }));
+        var t = mk('text', { x: PL - 8, y: Y(v) + 4, 'text-anchor': 'end' }); t.textContent = v === 0 ? '0%' : pct(v); svg.appendChild(t);
+      });
+      var d = 'M' + X(pts[0][0]).toFixed(1) + ' ' + Y(0).toFixed(1);
+      for (var i = 1; i < pts.length; i++) d += 'H' + X(pts[i][0]).toFixed(1) + 'V' + Y(pts[i][1]).toFixed(1);
+      d += 'H' + (W - PR);
+      svg.appendChild(mk('path', { d: d + 'V' + Y(lo).toFixed(1) + 'H' + X(t0).toFixed(1) + 'Z', fill: 'url(#' + uid + ')' }));
+      svg.appendChild(mk('path', { d: d, fill: 'none', stroke: '#d6b46e', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      if (pts.length <= 80) pts.slice(1).forEach(function (p) {
+        var c = mk('circle', { cx: X(p[0]), cy: Y(p[1]), r: 3.2, fill: p[2].ret >= 0 ? '#2fb67c' : '#ff6b6b', stroke: '#0a0a0b', 'stroke-width': 1.5 });
+        var ti = mk('title', {}); ti.textContent = coin(p[2].product) + ', closed ' + day(p[2].closed) + ': ' + pct(p[2].ret) + ' (' + pct(p[2].part) + ' on the account)'; c.appendChild(ti); svg.appendChild(c);
+      });
+      [[t0, 'start'], [pts[pts.length - 1][0], 'end']].forEach(function (x) { var t = mk('text', { x: x[1] === 'start' ? PL : W - PR, y: H - 7, 'text-anchor': x[1] }); t.textContent = day(x[0]); svg.appendChild(t); });
+    }
+    window.addEventListener('resize', draw);
+    requestAnimationFrame(draw);
+    return host;
+  }
+
   function section(title, mode, d) {
     var trades = d.trades.filter(function (t) { return t.mode === mode; }), open = d.open.filter(function (p) { return p.mode === mode; });
     if (!trades.length && !open.length) return null;
-    var box = el('section'); box.appendChild(el('h2', null, title));
-    var s = stats(trades), grid = el('div', 'stats');
-    [['Since', s.first ? day(s.first) : 'no trades closed yet'], ['Trades closed', String(s.n)], ['Won', s.n ? s.won + ' of ' + s.n : '–'],
-     ['Account result', s.n ? pct(s.total) : '–', s.total >= 0 ? 'up' : 'down'], ['Worst drop', s.n ? '−' + (s.dd * 100).toFixed(1) + '%' : '–'], ['Average trade', s.n ? pct(s.avg) : '–', s.avg >= 0 ? 'up' : 'down']]
+    var s = stats(trades), box = el('article', 'mode-block'), head = el('div', 'mode-head');
+    head.appendChild(el('h3', null, title)); if (mode === 'paper') head.appendChild(el('span', 'tag paper', 'Hypothetical'));
+    if (s.first) head.appendChild(el('span', 'since', 'Since ' + day(s.first)));
+    box.appendChild(head);
+    var grid = el('div', 'stats');
+    [['Trades closed', String(s.n)], ['Won', s.n ? s.won + ' of ' + s.n : '–'], ['Account result', s.n ? pct(s.total) : '–', s.total >= 0 ? 'up' : 'down'],
+     ['Worst drop', s.n ? '−' + (s.dd * 100).toFixed(1) + '%' : '–', s.dd > 0 ? 'down' : null], ['Average trade', s.n ? pct(s.avg) : '–', s.avg >= 0 ? 'up' : 'down'], ['Holding now', String(open.length)]]
       .forEach(function (x) { var c = el('div'); c.appendChild(el('span', null, x[0])); c.appendChild(el('b', s.n ? x[2] || null : null, x[1])); grid.appendChild(c); });
     box.appendChild(grid);
+    if (trades.length >= 2) { box.appendChild(el('h4', null, 'The account, trade by trade')); box.appendChild(pathChart(trades)); }
     if (open.length) {
-      box.appendChild(el('p', null, 'Holding now:'));
-      var w = el('div', 'wrap'), t = el('table'), h = el('tr');
-      ['Coin', 'Bought', 'At', 'Stop now'].forEach(function (x) { h.appendChild(el('th', null, x)); }); t.appendChild(h);
-      open.forEach(function (p) { var r = el('tr'); [coin(p.product), day(p.opened), price(p.entry), price(p.stop)].forEach(function (x) { r.appendChild(el('td', null, x)); }); t.appendChild(r); });
-      w.appendChild(t); box.appendChild(w);
+      box.appendChild(el('h4', null, 'Holding now'));
+      var holds = el('div', 'holds');
+      open.forEach(function (p) {
+        var c = el('div', 'hold'), dl = el('dl');
+        c.appendChild(coinTag(p.product));
+        [['Bought', day(p.opened)], ['At', price(p.entry)], ['Stop now', price(p.stop)]].forEach(function (x) { dl.appendChild(el('dt', null, x[0])); dl.appendChild(el('dd', null, x[1])); });
+        c.appendChild(dl); holds.appendChild(c);
+      });
+      box.appendChild(holds);
     }
     if (trades.length) {
-      var w2 = el('div', 'wrap'), t2 = el('table'), h2 = el('tr');
-      ['Coin', 'Bought', 'Sold', 'Bought at', 'Sold at', 'Result', 'On the account', 'Why it ended'].forEach(function (x) { h2.appendChild(el('th', null, x)); }); t2.appendChild(h2);
-      trades.slice().reverse().forEach(function (x) {
-        var r = el('tr');
-        r.appendChild(el('td', null, coin(x.product))); r.appendChild(el('td', null, day(x.opened))); r.appendChild(el('td', null, day(x.closed)));
+      box.appendChild(el('h4', null, 'Closed trades, newest first'));
+      var card = el('div', 'table-card'), sc = el('div', 'scroll'), t = el('table', 'trades'), th = el('thead'), hr = el('tr'), tb = el('tbody'), LIMIT = 15;
+      ['Coin', 'Result', 'On the account', 'Bought', 'Sold', 'Bought at', 'Sold at', 'Why it ended'].forEach(function (x) { var c = el('th', null, x); c.scope = 'col'; hr.appendChild(c); });
+      th.appendChild(hr); t.appendChild(th);
+      trades.slice().reverse().forEach(function (x, i) {
+        var r = el('tr'), c0 = el('td'), cr = el('td');
+        c0.appendChild(coinTag(x.product)); r.appendChild(c0);
+        cr.appendChild(el('span', 'res ' + (x.ret >= 0 ? 'up' : 'down'), pct(x.ret))); r.appendChild(cr);
+        r.appendChild(el('td', x.part >= 0 ? 'up' : 'down', pct(x.part)));
+        r.appendChild(el('td', null, day(x.opened))); r.appendChild(el('td', null, day(x.closed)));
         r.appendChild(el('td', null, price(x.entry))); r.appendChild(el('td', null, price(x.exit)));
-        r.appendChild(el('td', x.ret >= 0 ? 'up' : 'down', pct(x.ret))); r.appendChild(el('td', x.part >= 0 ? 'up' : 'down', pct(x.part))); r.appendChild(el('td', 'muted', x.why === 'stop' && x.ret > 0 ? 'stop, after it had risen' : x.why || ''));
-        t2.appendChild(r);
+        r.appendChild(el('td', 'muted', x.why === 'stop' && x.ret > 0 ? 'stop, after it had risen' : x.why || ''));
+        if (i >= LIMIT) r.hidden = true;
+        tb.appendChild(r);
       });
-      w2.appendChild(t2); box.appendChild(w2);
+      t.appendChild(tb); sc.appendChild(t); card.appendChild(sc);
+      if (trades.length > LIMIT) {
+        var more = el('button', 'more', 'Show all ' + trades.length + ' trades'); more.type = 'button';
+        more.addEventListener('click', function () { tb.querySelectorAll('tr[hidden]').forEach(function (r) { r.hidden = false; }); more.remove(); });
+        card.appendChild(more);
+      }
+      box.appendChild(card);
     }
     return box;
   }
+
+  // the card at the top: real money once there is any, otherwise paper
+  function live(d) {
+    var pill = $('pill'); pill.textContent = ''; pill.appendChild(el('i'));
+    pill.appendChild(document.createTextNode(d.on === 'real' ? 'On · real money' : d.on === 'paper' ? 'On · paper money' : 'Off'));
+    pill.className = 'pill' + (d.on ? ' on' : '');
+    if (d.updated) { $('heard').textContent = 'Last heard from ' + ago(d.updated); $('heard').title = new Date(d.updated).toLocaleString(); }
+    var mode = d.trades.concat(d.open).some(function (t) { return t.mode === 'real'; }) ? 'real' : 'paper';
+    var tr = d.trades.filter(function (t) { return t.mode === mode; }), op = d.open.filter(function (p) { return p.mode === mode; }), s = stats(tr);
+    $('liveMode').textContent = (mode === 'real' ? 'Real money' : 'Paper money') + (s.first ? ' · since ' + day(s.first) : '');
+    $('kN').textContent = String(s.n);
+    $('kWon').textContent = s.n ? s.won + ' of ' + s.n : '–';
+    var r = $('kRes'); r.textContent = s.n ? pct(s.total) : '–'; r.className = s.n ? (s.total >= 0 ? 'up' : 'down') : '';
+    $('kHold').textContent = op.length ? op.slice(0, 3).map(function (p) { return coin(p.product); }).join(', ') + (op.length > 3 ? ' +' + (op.length - 3) : '') : 'Nothing';
+    if (!s.n && !op.length) { var n = $('liveNote'); n.hidden = false; n.textContent = d.on ? 'Watching for a breakout. Every trade will appear here, win or lose.' : 'AEGIS is switched off, so it isn’t trading right now.'; }
+  }
+
   fetch(API + '/record', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
     d.trades = d.trades || []; d.open = d.open || [];
-    var now = $('now'); now.textContent = '';
-    now.appendChild(el('span', 'state' + (d.on ? ' on' : ''), d.on === 'real' ? '● AEGIS is on · real money' : d.on === 'paper' ? '● AEGIS is on · paper money' : 'AEGIS is off'));
-    if (d.updated) now.appendChild(el('span', null, '  Last heard from ' + new Date(d.updated).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })));
+    live(d);
     var out = $('out'), a = section('Real money', 'real', d), b = section('Paper money', 'paper', d);
+    out.textContent = '';
     if (a) out.appendChild(a);
     if (b) out.appendChild(b);
-    if (!a && !b) out.appendChild(el('p', null, 'No trades yet. AEGIS waits for a coin to break out to a 55-day high; in a falling market that can take weeks or months. Every trade will appear here, win or lose.'));
+    if (!a && !b) {
+      var e = el('div', 'empty'), txt = el('div'); e.appendChild(el('div', 'radar')); e.firstChild.setAttribute('aria-hidden', 'true');
+      txt.appendChild(el('h3', null, 'No trades yet'));
+      txt.appendChild(el('p', null, 'AEGIS waits for a coin to break out to a 55-day high; in a falling market that can take weeks or months. Every trade will appear here, win or lose.'));
+      e.appendChild(txt); out.appendChild(e);
+    }
     record = d; guarantee();
-  }).catch(function () { $('now').textContent = 'The record couldn’t be loaded just now. Try again in a minute.'; });
+  }).catch(function () {
+    var pill = $('pill'); pill.textContent = ''; pill.appendChild(el('i')); pill.appendChild(document.createTextNode('Not loaded'));
+    $('out').textContent = ''; $('out').appendChild(el('p', 'loading', 'The record couldn’t be loaded just now. Try again in a minute.'));
+  });
 
   // ── the 90-day guarantee: every trade on this record (real and paper) that closed in the member's first 90 days,
   // each moving the account by its share of the money (the "On the account" column), compounded in order ──
-  var record = null, DAY = 864e5;
+  var record = null;
   function guarantee() {
     var v = $('gDate').value, out = $('gOut');
     if (!v) return;
@@ -148,14 +504,20 @@ table.months td[data-year]{font-weight:600;outline:1px solid #2a261f}table.month
     var p = v.split('-'), start = new Date(+p[0], +p[1] - 1, +p[2]).getTime(), end = start + 90 * DAY, now = Date.now();
     var tr = record.trades.filter(function (t) { return t.closed >= start && t.closed < end; }).sort(function (a, b) { return a.closed - b.closed; });
     var eq = 1; tr.forEach(function (t) { eq *= 1 + t.part; });
-    var res = eq - 1, span = day(start) + ' to ' + day(end - DAY), msg = [];
+    var res = eq - 1, span = day(start) + ' to ' + day(end - DAY), msg = [], verdict;
     out.textContent = '';
+    if (start > now) { verdict = ['wait', 'Not started']; msg.push('That date is in the future.'); }
+    else if (end > now) { verdict = ['wait', 'Still running']; msg.push('Your 90 days end on ' + day(end - DAY) + '. ' + (res < 0 ? 'So far the record is down; ' : 'So far the record is not down; ') + 'what counts is the result on that day.'); }
+    else if (res < 0) { verdict = ['yes', 'You qualify']; msg.push('The record was down over your 90 days, so you qualify. Email support@equinoxtrading.net by ' + day(end - DAY + 14 * DAY) + '.'); }
+    else { verdict = ['no', 'Doesn’t apply']; msg.push(tr.length ? 'The record was not down over your 90 days, so this guarantee doesn’t apply.' : 'AEGIS closed no trades in those 90 days, so the record was not down and this guarantee doesn’t apply.'); }
+    out.appendChild(el('span', 'verdict ' + verdict[0], verdict[1]));
     var line = el('div'); line.appendChild(document.createTextNode(span + ': ' + tr.length + ' trade' + (tr.length === 1 ? '' : 's') + ' closed, '));
     line.appendChild(el('b', tr.length ? (res >= 0 ? 'up' : 'down') : null, tr.length ? pct(res) : '0%')); line.appendChild(document.createTextNode(' on the account.')); out.appendChild(line);
-    if (start > now) msg.push('That date is in the future.');
-    else if (end > now) msg.push('Your 90 days end on ' + day(end - DAY) + '. ' + (res < 0 ? 'So far the record is down; ' : 'So far the record is not down; ') + 'what counts is the result on that day.');
-    else if (res < 0) msg.push('The record was down over your 90 days, so you qualify. Email support@equinoxtrading.net by ' + day(end - DAY + 14 * DAY) + '.');
-    else msg.push(tr.length ? 'The record was not down over your 90 days, so this guarantee doesn’t apply.' : 'AEGIS closed no trades in those 90 days, so the record was not down and this guarantee doesn’t apply.');
+    if (start <= now && end > now) {
+      var done = Math.min(90, Math.floor((now - start) / DAY) + 1), bar = el('div', 'bar'), fill = el('i');
+      fill.style.width = (done / 90 * 100).toFixed(1) + '%'; bar.appendChild(fill); bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', 'Day ' + done + ' of 90');
+      out.appendChild(bar); out.appendChild(el('div', 'muted', 'Day ' + done + ' of 90'));
+    }
     out.appendChild(el('div', null, msg.join(' ')));
   }
   $('gDate').addEventListener('change', guarantee); $('gDate').addEventListener('input', guarantee);
@@ -163,28 +525,33 @@ table.months td[data-year]{font-weight:600;outline:1px solid #2a261f}table.month
   // ── the backtest line: growth of $1,000, log scale, with a crosshair (pointer, touch and arrow keys) ──
   (function () {
     var host = $('bt-line'), src = $('bt-data'); if (!host || !src) return;
-    var pts = JSON.parse(src.textContent), NS = 'http://www.w3.org/2000/svg';
+    var pts = JSON.parse(src.textContent);
     var tip = el('div', 'bt-tip'); host.appendChild(tip); host.tabIndex = 0;
     var svg = document.createElementNS(NS, 'svg'); host.insertBefore(svg, tip);
-    var mk = function (tag, attrs) { var n = document.createElementNS(NS, tag); for (var k in attrs) n.setAttribute(k, attrs[k]); return n; };
     var money = function (v) { return '$' + Math.round(v).toLocaleString('en-US'); };
     var peaks = [], pk = 0; pts.forEach(function (p) { pk = Math.max(pk, p[1]); peaks.push(pk); });
-    var at = -1, W = 0, H = 0, PL = 52, PR = 12, PT = 12, PB = 24, lo = Math.log(500), hi = Math.log(Math.max.apply(null, pts.map(function (p) { return p[1]; })) * 1.15);
+    var at = -1, W = 0, H = 0, PL = 56, PR = 16, PT = 16, PB = 26, lo = Math.log(500), hi = Math.log(Math.max.apply(null, pts.map(function (p) { return p[1]; })) * 1.15);
     var X = function (i) { return PL + (W - PL - PR) * i / (pts.length - 1); }, Y = function (v) { return PT + (H - PT - PB) * (1 - (Math.log(v) - lo) / (hi - lo)); };
     var hair, dot;
     function draw() {
       W = host.clientWidth; H = host.clientHeight; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.textContent = '';
+      var defs = mk('defs', {}), g = mk('linearGradient', { id: 'btFill', x1: 0, y1: 0, x2: 0, y2: 1 });
+      g.appendChild(mk('stop', { offset: 0, 'stop-color': '#d6b46e', 'stop-opacity': 0.24 })); g.appendChild(mk('stop', { offset: 1, 'stop-color': '#d6b46e', 'stop-opacity': 0 }));
+      defs.appendChild(g); svg.appendChild(defs);
       [500, 1000, 2000, 5000, 10000, 20000, 50000].forEach(function (v) {
         if (Math.log(v) < lo || Math.log(v) > hi) return;
         svg.appendChild(mk('line', { x1: PL, x2: W - PR, y1: Y(v), y2: Y(v), stroke: v === 1000 ? '#3a3326' : '#1d1b17', 'stroke-width': 1 }));
         var t = mk('text', { x: PL - 8, y: Y(v) + 4, 'text-anchor': 'end' }); t.textContent = money(v); svg.appendChild(t);
       });
       var lastY = null;
-      pts.forEach(function (p, i) { var y = new Date(p[0] * 1000).getUTCFullYear(); if (y !== lastY && (i === 0 || new Date(pts[i - 1][0] * 1000).getUTCFullYear() !== y)) { lastY = y; if (W < 500 && y % 2) return; var t = mk('text', { x: X(i), y: H - 6, 'text-anchor': 'middle' }); t.textContent = String(y); svg.appendChild(t); } });
+      pts.forEach(function (p, i) { var y = new Date(p[0] * 1000).getUTCFullYear(); if (y !== lastY && (i === 0 || new Date(pts[i - 1][0] * 1000).getUTCFullYear() !== y)) { lastY = y; if (W < 560 && y % 2) return; var t = mk('text', { x: X(i), y: H - 7, 'text-anchor': 'middle' }); t.textContent = String(y); svg.appendChild(t); } });
       var dpath = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p[1]).toFixed(1); }).join('');
+      svg.appendChild(mk('path', { d: dpath + 'L' + X(pts.length - 1).toFixed(1) + ' ' + (H - PB) + 'L' + PL + ' ' + (H - PB) + 'Z', fill: 'url(#btFill)' }));
       svg.appendChild(mk('path', { d: dpath, fill: 'none', stroke: '#d6b46e', 'stroke-width': 2, 'stroke-linejoin': 'round' }));
+      var last = pts[pts.length - 1];
+      svg.appendChild(mk('circle', { cx: X(pts.length - 1), cy: Y(last[1]), r: 3.5, fill: '#f0d9a0' }));
       hair = mk('line', { y1: PT, y2: H - PB, stroke: '#7d776c', 'stroke-width': 1, visibility: 'hidden' }); svg.appendChild(hair);
-      dot = mk('circle', { r: 4, fill: '#d6b46e', stroke: '#060607', 'stroke-width': 2, visibility: 'hidden' }); svg.appendChild(dot);
+      dot = mk('circle', { r: 4.5, fill: '#d6b46e', stroke: '#060607', 'stroke-width': 2, visibility: 'hidden' }); svg.appendChild(dot);
       if (at >= 0) show(at);
     }
     function show(i) {
