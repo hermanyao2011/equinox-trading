@@ -200,6 +200,10 @@
   @keyframes tr-ring { from { transform: scale(.82); opacity: .95; } to { transform: scale(1.5); opacity: 0; } }
   .tr-meta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 90px 34px 52px 132px; text-align: left; font-size: 12.5px; letter-spacing: .22em; text-transform: uppercase; color: var(--text); background: linear-gradient(transparent, rgba(0,0,0,.78)); }
   .tr-meta span:last-child { color: var(--text-2); }
+  .tr-more { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; margin: 22px auto 0; max-width: 900px; text-align: center; color: var(--text-3); font-size: 13.5px; }
+  .tr-more button { display: inline-flex; align-items: center; gap: 9px; padding: 10px 18px; border-radius: 999px; border: 1px solid #3a3326; background: rgba(214,180,110,.08); color: var(--text); font: 600 14px var(--sans, inherit); cursor: pointer; }
+  .tr-more button:hover { border-color: #d6b46e; }
+  .tr-more button:focus-visible { outline: 2px solid #d6b46e; outline-offset: 3px; }
   .tr-fine { text-align: center; color: var(--text-3); font-size: 12.5px; margin: 18px auto 0; max-width: 760px; }
   .tr-link { display: inline-flex; align-items: center; gap: 9px; margin: 20px 0 0; padding: 0; border: 0; background: none; color: #e6ebf2; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; align-self: flex-start; }
   .tr-link i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(201,210,222,.55); font-style: normal; transition: background .2s ease; }
@@ -403,6 +407,7 @@
         <span class="tr-play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M6 3.8v16.4a.8.8 0 0 0 1.2.7l13.4-8.2a.8.8 0 0 0 0-1.4L7.2 3.1A.8.8 0 0 0 6 3.8z" fill="#f6f8fb"/></svg></span>
         <span class="tr-meta" aria-hidden="true"><span>Watch the preview · 0:46</span><span>Sound on</span></span>
       </button>
+      <p class="tr-more"><button type="button" data-trailer="aegis-how-it-works" aria-label="Play How AEGIS works: 1 minute 52, with sound"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4a.8.8 0 0 0 1.2.7l13.4-8.2a.8.8 0 0 0 0-1.4L7.2 3.1A.8.8 0 0 0 6 3.8z" fill="currentColor"/></svg>How AEGIS works, step by step · 1:52</button><span>The rules, and what they did in a backtest from 2018 to 2026, bad years included.</span></p>
       <p class="tr-fine">90-day guarantee: if the <a href="record.html">AEGIS public record</a> is down over your first 90 days, we refund your first AEGIS payment. Trading losses aren’t refunded. <a href="refunds.html#aegis">Details</a></p>
     </div>
     <dialog class="tr-dlg" id="trailerDlg" aria-label="AEGIS preview">
@@ -507,6 +512,10 @@
       <div class="faq">
         <details><summary>Is this financial advice?</summary><p>No. EQUINOX TRADING is rule-based pattern detection for education and screening. It does not predict prices, and patterns fail often. The entry, stop and target levels are textbook levels for the pattern, not recommendations.</p></details>
         <details><summary>Does it place trades or connect to my broker?</summary><p>Pro and Ultra: no. They never place trades and have no access to any trading account; they only read public price data. AEGIS can trade on your own Coinbase account. Switch it on with paper or real money and it trades by itself: it buys a coin when it breaks out to a 55-day high and keeps a stop on Coinbase that it raises every day, until you switch it off or press the kill switch. For real money you connect a Coinbase API key with View and Trade permissions (AEGIS refuses any key that could withdraw, deposit or transfer money) and type REAL MONEY once. The key is encrypted on your PC and never sent to us. In our tests, trading every one of the app’s calls automatically lost money once fees were paid, so AEGIS doesn’t trade them; its breakout rule did better in the same tests but still lost money in some years.</p></details>
+        <details><summary>What do I get with AEGIS for $1,000 a month?</summary><p>Everything in Ultra, plus AEGIS: it trades by itself on your own Coinbase account by fixed rules. It buys a coin that breaks out to a 55-day high, only while Bitcoin is above its 200-day average; sizes each trade so its first stop loses about 1% of the money you gave it; and keeps a rising stop on Coinbase for every position. You choose paper or real money and how much it may use. You also get a kill switch, TradingView alerts, the <a href="record.html">public record</a> of our own account, and a <a href="refunds.html#aegis">90-day guarantee</a>.</p></details>
+        <details><summary>Can AEGIS withdraw or move my money?</summary><p>No. AEGIS only accepts a Coinbase key that can trade but can’t withdraw, deposit or transfer, and refuses any key that can. It can only buy, sell and cancel orders (and, if you tick the box, swap US dollars for USDC and back inside your account). Real-money trading stays off until you type REAL MONEY, and you can switch it off or press the kill switch at any time.</p></details>
+        <details><summary>What does AEGIS do in a crash?</summary><p>It stops buying. AEGIS buys only while Bitcoin is above its 200-day average, and the stops on what it holds stay on Coinbase. In the backtest it lost 1% in 2018 and nothing in 2022, years when Bitcoin fell 73% and 64%. The same rule can also keep it out of part of a rally: in 2024 it lost 5% while Bitcoin rose 121%. <a href="record.html#backtest">Every year of the backtest</a>.</p></details>
+        <details><summary>How much can AEGIS lose?</summary><p>Each trade is sized so that its first stop loses about 1% of the money AEGIS was given, plus fees and slippage. Most of its trades lose, and losses come in runs: in the backtest about 1 in 4 trades won, and its worst fall from a high was 45%. A stop can fill worse than its price when a coin gaps. AEGIS never uses more than the amount you allow; switching it off keeps each position’s stop, and the kill switch sells everything. Backtest results are hypothetical and don’t predict future ones.</p></details>
         <details><summary>Does it read my TradingView charts?</summary><p>No. TradingView doesn’t let other apps read your charts, so EQUINOX TRADING follows the same markets with its own price feed. Pick the same symbol and timeframe in both.</p></details>
         <details><summary>How fresh are the prices?</summary><p>Crypto prices are live. Futures and index prices are delayed about 10 to 15 minutes, so they will lag a real-time futures chart. Use 15-minute bars or higher for those.</p></details>
         <details><summary>Which computers does it run on?</summary><p>Windows 10 and Windows 11. There is no Mac or phone version yet.</p></details>
@@ -636,9 +645,18 @@
   // The AEGIS preview: nothing loads until someone presses play; then it plays in a lightbox, with sound.
   (function () {
     var dlg = document.getElementById('trailerDlg'), v = dlg && dlg.querySelector('video'); if (!dlg || !v) return;
+    var cur = 'aegis-trailer';
+    function load(name) {                                                                     // the preview, or "How AEGIS works"
+      if (name === cur) return; cur = name;
+      var srcs = v.querySelectorAll('source'); srcs[0].src = name + '-720.mp4'; srcs[1].src = name + '.mp4';
+      v.poster = name === 'aegis-trailer' ? 'aegis-poster.jpg' : name + '-poster.jpg';
+      dlg.setAttribute('aria-label', name === 'aegis-trailer' ? 'AEGIS preview' : 'How AEGIS works'); v.load();
+    }
     function open(e) {
       e.preventDefault();
-      if (typeof dlg.showModal !== 'function') { location.href = 'aegis-trailer.mp4'; return; }      // very old browsers: just the file
+      var name = this.getAttribute('data-trailer') || 'aegis-trailer';
+      if (typeof dlg.showModal !== 'function') { location.href = name + '.mp4'; return; }      // very old browsers: just the file
+      load(name);
       dlg.classList.remove('done'); dlg.showModal(); try { v.currentTime = 0; } catch (err) { /* not loaded yet */ }
       var p = v.play(); if (p && p.catch) p.catch(function () { /* the player's own button still works */ });
     }
