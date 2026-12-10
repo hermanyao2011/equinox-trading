@@ -474,6 +474,21 @@ footer a{color:var(--text-2)}
     if (!s.n && !op.length) { var n = $('liveNote'); n.hidden = false; n.textContent = d.on ? 'Watching for a breakout. Every trade will appear here, win or lose.' : 'AEGIS is switched off, so it isn’t trading right now.'; }
   }
 
+  // Bitcoin against its 200-day average, the market filter AEGIS trades by (aegis/trend.js: the last finished daily
+  // close against the average close of the last 200 finished days), worked out here from Coinbase's public prices, so
+  // an empty record says why AEGIS is waiting
+  var btcGate = fetch('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=86400', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (rows) {
+    var now = Date.now() / 1000, days = rows.filter(function (x) { return x[0] + 86400 <= now && x[4] > 0; }).sort(function (a, b) { return a[0] - b[0]; });
+    if (days.length < 200) return null;
+    var last = days[days.length - 1][4], avg = days.slice(-200).reduce(function (t, x) { return t + x[4]; }, 0) / 200;
+    return { above: last > avg, gap: last / avg - 1 };
+  }).catch(function () { return null; });
+  function gateText(g, short) {
+    var pc = Math.round(Math.abs(g.gap) * 100);
+    if (g.above) return 'Bitcoin is ' + (pc ? pc + '% ' : '') + 'above its 200-day average, so AEGIS is watching for a coin to break out to a 55-day high.' + (short ? '' : ' Every trade will appear here, win or lose.');
+    return 'Bitcoin is ' + (pc ? pc + '% ' : 'just ') + 'below its 200-day average, so AEGIS is waiting: it buys only while Bitcoin is above it.' + (short ? '' : ' In the backtest the same rule kept it out of nearly all of 2018 and 2022, when Bitcoin fell 73% and 64%. Every trade will appear here, win or lose.');
+  }
+
   fetch(API + '/record', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
     d.trades = d.trades || []; d.open = d.open || [];
     live(d);
@@ -484,9 +499,11 @@ footer a{color:var(--text-2)}
     if (!a && !b) {
       var e = el('div', 'empty'), txt = el('div'); e.appendChild(el('div', 'radar')); e.firstChild.setAttribute('aria-hidden', 'true');
       txt.appendChild(el('h3', null, 'No trades yet'));
-      txt.appendChild(el('p', null, 'AEGIS waits for a coin to break out to a 55-day high; in a falling market that can take weeks or months. Every trade will appear here, win or lose.'));
-      e.appendChild(txt); out.appendChild(e);
+      var why = el('p', null, 'AEGIS waits for a coin to break out to a 55-day high; in a falling market that can take weeks or months. Every trade will appear here, win or lose.');
+      txt.appendChild(why); e.appendChild(txt); out.appendChild(e);
+      btcGate.then(function (g) { if (g) why.textContent = gateText(g, false); });
     }
+    if (d.on && !$('liveNote').hidden) btcGate.then(function (g) { if (g) $('liveNote').textContent = gateText(g, true); });
     record = d; guarantee();
   }).catch(function () {
     var pill = $('pill'); pill.textContent = ''; pill.appendChild(el('i')); pill.appendChild(document.createTextNode('Not loaded'));
