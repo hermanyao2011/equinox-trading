@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EQUINOX TRADING — chart patterns, called as they form</title>
-<meta name="description" content="EQUINOX TRADING is a Windows app that watches crypto, futures and index charts beside TradingView and calls out patterns, setups and key levels as they form.">
+<meta name="description" content="EQUINOX TRADING is a Windows and Mac app that watches crypto, futures and index charts beside TradingView and calls out patterns, setups and key levels as they form.">
 <meta property="og:title" content="EQUINOX TRADING">
-<meta property="og:description" content="Chart patterns and trade setups, called as they form. A Windows companion app for TradingView.">
+<meta property="og:description" content="Chart patterns and trade setups, called as they form. A Windows and Mac companion app for TradingView.">
 <meta property="og:image" content="app.png">
 <meta name="theme-color" content="#060607">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Crect x='7' y='14' width='4' height='11' fill='%23a8843f'/%3E%3Crect x='14' y='10' width='4' height='12' fill='%23d6b46e'/%3E%3Crect x='21' y='6' width='4' height='11' fill='%23f0d9a0'/%3E%3C/svg%3E">
@@ -301,6 +301,8 @@
     .dust { display: none; } .reveal, .sec-h.reveal .eyebrow { opacity: 1; transform: none; letter-spacing: .34em; transition: none; } section.lined::before { transform: none; transition: none; }
     details::details-content { transition: none; }
   }
+  .btn .beta, .mac-h .beta { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 5px; border: 1px solid currentColor; opacity: .75; margin-left: 4px; vertical-align: 2px; }
+  .mac-h { margin: 46px 0 18px; font-size: 20px; }
 </style>
 <script>
   // The opening animation plays once per visit: not for a section link such as #membership (the ads land there), and not for people who ask for less motion.
@@ -342,7 +344,7 @@
       <a href="#faq">Questions</a>
     </nav>
     <a class="dc" href="https://discord.gg/eqx" target="_blank" rel="noopener" aria-label="Join the EQUINOX TRADING Discord" title="Join our Discord"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.1.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.175 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-    <a class="btn gold sm" data-download href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Windows.zip">Download</a>
+    <a class="btn gold sm" id="navDl" data-download href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Windows.zip">Download</a>
   </div>
 </header>
 
@@ -351,7 +353,7 @@
     <svg class="art" id="art" viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <canvas class="dust" id="dust" aria-hidden="true"></canvas>
     <div class="wrap">
-      <p class="eyebrow rise">A companion for TradingView · Windows</p>
+      <p class="eyebrow rise">A companion for TradingView · Windows · Mac (beta)</p>
       <h1 class="rise d1">Every pattern, <em>called as it forms.</em></h1>
       <p class="lede rise d2">EQUINOX TRADING watches your markets and tells you what the chart is doing: the setups, the patterns, and the levels that matter. On screen and out loud, as each bar closes.</p>
       <div class="cta-row rise d3">
@@ -359,9 +361,10 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
           Download for Windows
         </a>
+        <a class="btn" data-download-mac href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Mac.dmg">Download for Mac <span class="beta">beta</span></a>
         <a class="btn" href="#install">How to install</a>
       </div>
-      <p class="meta rise d4"><span id="dlMeta">Version 1.7.6 · 139 MB · Windows 10 and 11</span></p>
+      <p class="meta rise d4"><span id="dlMeta">Version 1.7.6 · Windows 10 and 11 (139 MB) · Mac, macOS 13 or newer (231 MB, beta)</span></p>
       <div class="stage rise d5" id="stage">
         <figure class="shot">
           <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>EQUINOX TRADING</span></div>
@@ -497,8 +500,16 @@
       </div>
       <p class="warn"><b>Windows will probably warn you the first time.</b> EQUINOX TRADING is new and isn’t code-signed yet, so Windows may show “Windows protected your PC”. Click <b>More info</b>, then <b>Run anyway</b>. Your browser may also ask you to confirm keeping the download.</p>
       <p class="warn" style="border-style:solid;border-color:var(--border-strong);background:rgba(214,180,110,.06);color:var(--text-2)"><b style="color:var(--gold-hi)">Updating from an older copy?</b> Closing the window leaves the app running in the tray by the clock, and an old copy that is still running will keep showing the old version. Open the new download and it will offer to close the old copy for you. If you still see the old version, right-click its tray icon, choose <b style="color:var(--text)">Quit</b>, then open the new one. The version number is at the bottom of Settings.</p>
+      <h3 class="mac-h" id="install-mac">On a Mac <span class="beta">beta</span></h3>
+      <div class="steps">
+        <div class="step"><h3>Download</h3><p>Get <code>EQUINOX-TRADING-Mac.dmg</code> (about 231 MB). One app for Apple Silicon and Intel Macs, macOS 13 (Ventura) or newer.</p></div>
+        <div class="step"><h3>Drag to Applications</h3><p>Open the disk image and drag <b>EQUINOX TRADING</b> onto the <b>Applications</b> folder beside it.</p></div>
+        <div class="step"><h3>Open and sign in</h3><p>Open it from Applications, choose <b>I already have an access key</b>, and paste your key with <b>⌘V</b>.</p></div>
+      </div>
+      <p class="warn"><b>Your Mac will stop it the first time.</b> The Mac version isn’t notarized by Apple yet, so macOS says it can’t check the app. Click <b>Done</b>, open <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. On macOS 13 or 14, right-click the app in Applications and choose <b>Open</b> instead. Closing the window keeps it watching from the menu bar; <b>⌘Q</b> quits. The Mac version is new: if anything doesn’t work, tell us on Discord.</p>
       <div class="cta-row" style="margin-top:34px">
         <a class="btn gold" data-download href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Windows.zip">Download for Windows</a>
+        <a class="btn" data-download-mac href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Mac.dmg">Download for Mac <span class="beta">beta</span></a>
       </div>
     </div>
   </section>
@@ -518,7 +529,7 @@
         <details><summary>How much can AEGIS lose?</summary><p>Each trade is sized so that its first stop loses about 1% of the money AEGIS was given, plus fees and slippage. Most of its trades lose, and losses come in runs: in the backtest about 1 in 4 trades won, and its worst fall from a high was 45%. A stop can fill worse than its price when a coin gaps. AEGIS never uses more than the amount you allow; switching it off keeps each position’s stop, and the kill switch sells everything. Backtest results are hypothetical and don’t predict future ones.</p></details>
         <details><summary>Does it read my TradingView charts?</summary><p>No. TradingView doesn’t let other apps read your charts, so EQUINOX TRADING follows the same markets with its own price feed. Pick the same symbol and timeframe in both.</p></details>
         <details><summary>How fresh are the prices?</summary><p>Crypto prices are live. Futures and index prices are delayed about 10 to 15 minutes, so they will lag a real-time futures chart. Use 15-minute bars or higher for those.</p></details>
-        <details><summary>Which computers does it run on?</summary><p>Windows 10 and Windows 11. There is no Mac or phone version yet.</p></details>
+        <details><summary>Which computers does it run on?</summary><p>Windows 10 and Windows 11, and Macs with macOS 13 (Ventura) or newer, Apple Silicon or Intel. The Mac version is new and still in beta. There is no phone version yet.</p></details>
         <details><summary>Can I use my key on more than one computer?</summary><p>One at a time. If you sign in on a second computer, EQUINOX TRADING asks whether to move your key there, and the first computer is signed out within a few minutes. Signing out on one computer frees the key for another straight away.</p></details>
         <details><summary>How do I cancel or switch plan?</summary><p>On <a href="https://pay.equinoxtrading.net/manage">your subscription page</a>: enter the email you paid with and Stripe sends you a sign-in link. From there you can cancel, switch plan, or change your card. A cancelled plan keeps working until the end of the month you paid for, then the key stops.</p></details>
         <details><summary>Is there a Discord?</summary><p>Yes. Join the EQUINOX TRADING community at <a href="https://discord.gg/eqx" target="_blank" rel="noopener">discord.gg/eqx</a> to talk about setups, ask questions and hear about updates first. For anything about your key or a payment, email <a href="mailto:support@equinoxtrading.net">support@equinoxtrading.net</a> so it reaches us directly.</p></details>
@@ -536,6 +547,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
           Download for Windows
         </a>
+        <a class="btn" data-download-mac href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Mac.dmg">Download for Mac <span class="beta">beta</span></a>
         <a class="btn dc-btn" href="https://discord.gg/eqx" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.211.375-.445.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.618-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.042-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .079.009c.12.1.246.198.373.292a.077.077 0 0 1-.007.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.029 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.029zM8.02 15.331c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.175 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
           Join the Discord
         </a>
@@ -556,6 +568,13 @@
   // Where the download lives. Leave empty to use the zip sitting next to this page.
   var DOWNLOAD_URL = 'https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Windows.zip';
   if (DOWNLOAD_URL) document.querySelectorAll('[data-download]').forEach(function (a) { a.href = DOWNLOAD_URL; });
+  // The Mac download (beta, since 2026-12-10). On a Mac, the header button and the gold buttons point to it instead.
+  var MAC_URL = 'https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Mac.dmg';
+  document.querySelectorAll('[data-download-mac]').forEach(function (a) { a.href = MAC_URL; });
+  if (/Mac/.test(navigator.platform || '') && !(navigator.maxTouchPoints > 1)) {          // iPads also say Mac, but have touch
+    var nav = document.getElementById('navDl'); if (nav) nav.href = MAC_URL;
+    document.querySelectorAll('[data-download-mac]').forEach(function (m) { var w = m.previousElementSibling; if (w && w.hasAttribute('data-download')) { w.classList.remove('gold'); m.classList.add('gold'); m.parentNode.insertBefore(m, w); } });
+  }
   // coming back from a checkout that was cancelled
   if (/[?&]checkout=cancelled/.test(location.search)) { document.getElementById('cancelNote').hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
 
