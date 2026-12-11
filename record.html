@@ -216,7 +216,7 @@ footer a{color:var(--text-2)}
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sent by the app, automatically</li>
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Losses included, nothing removed</li>
         <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>After Coinbase’s fees</li>
-        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="#backtest">Backtest 2018–2026: +26% a year</a></li>
+        <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><a href="#backtest">Backtest 2018–2026: +26% a year · hypothetical, not real trades</a></li>
       </ul>
       <div class="cta-row"><a class="btn gold" href="#record">See the trades</a><a class="btn" href="#guarantee">Check the 90-day guarantee</a></div>
     </div>
@@ -272,6 +272,7 @@ footer a{color:var(--text-2)}
 <!-- backtest:start (written by tools/make-record-backtest.js; edit that, not this) -->
 <section id="backtest">
 <h2>Backtest: 2018 to 2026</h2>
+<p class="muted"><b>Hypothetical results.</b> This is a simulation of the rule on past prices, not trades anyone made. It is worked out with hindsight and risks no money, and real trading can do worse. Past results, real or simulated, do not predict future ones.</p>
 <p>The rule AEGIS runs today, replayed day by day from January 1, 2018 to December 8, 2026, with Coinbase-sized fees (0.9% each way) and slippage taken off every trade. Each day it could buy only the coins it would have picked then: the 30 most traded of that year’s 100 most traded Coinbase coins, coins Coinbase has since delisted included. It traded 83 different coins. <b>This is a backtest, not a record:</b> no money was traded, the rule was chosen after seeing earlier results, and the way it picks coins was chosen on 2018–2024 prices.</p>
 <div class="stats"><div><span>A year</span><b class="up">+26%</b></div><div><span>Largest drop</span><b class="down">−45%</b></div><div><span>Profitable months</span><b>28 of 108</b></div><div><span>Profitable years</span><b>5 of 9</b></div><div><span>Longest below a high</span><b>757 days</b></div><div><span>Worst day</span><b class="down">−19.0%</b></div></div>
 <div class="stats"><div><span>Trades</span><b>432</b></div><div><span>Won</span><b>25%</b></div><div><span>Average winner</span><b class="up">+62%</b></div><div><span>Average loser</span><b class="down">−11%</b></div><div><span>Winner ÷ loser</span><b>5.8×</b></div><div><span>Best month</span><b class="up">+84%</b></div></div>
