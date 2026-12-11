@@ -187,6 +187,11 @@ footer a{color:var(--text-2)}
   .mode-block,.guar{padding:20px;border-radius:18px}.steps{grid-template-columns:1fr}.empty{grid-template-columns:1fr;justify-items:start}.radar{width:84px;height:84px}
   .bt-line{height:240px}.kpi b{font-size:20px}.stats b{font-size:19px}.mode-head .since{margin-left:0;width:100%}}
 @media(prefers-reduced-motion:reduce){.live::before,.radar::before,.pill.on i{animation:none}html{scroll-behavior:auto}}
+#pays{margin-top:44px;max-width:760px}
+#pays h3{font:500 28px var(--serif);margin:0 0 6px;color:var(--text)}
+.pays-in{display:inline-flex;align-items:center;gap:8px;margin:8px 0 4px;color:var(--text-2);font-size:14px}
+.pays-in input{width:150px;background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;padding:10px 12px;color:var(--text);font:600 16px var(--sans);font-variant-numeric:tabular-nums}
+#paysOut{color:var(--body);line-height:1.6}#paysOut b{color:var(--text)}#paysOut b.up{color:var(--up)}#paysOut b.down{color:var(--down)}
 </style></head>
 <body>
 <header class="nav">
@@ -302,6 +307,37 @@ footer a{color:var(--text-2)}
 <p class="muted">Since August 2022 the backtest made about 9% a year; if every stop had filled 2% below its price, it would have lost about 3% a year. Hypothetical results have real limits: they are made with hindsight, risk no money, and can’t show how real fills, outages or your own choices would have changed things. No account is likely to match them.</p>
 </section>
 <!-- backtest:end -->
+<div id="pays">
+<h3>Does AEGIS pay for itself?</h3>
+<p class="muted">AEGIS costs the same each month whatever it makes, so the fee has to come out of its gains first. Enter the amount you would let it trade to see what it has to make just to cover the fee, and how the backtest’s years compare. Hypothetical: real results will differ.</p>
+<label class="pays-in" for="paysAmt">Amount AEGIS trades <span aria-hidden="true">$</span><input id="paysAmt" type="number" inputmode="numeric" min="1000" step="1000" value="25000" aria-describedby="paysOut"></label>
+<p id="paysOut" aria-live="polite"></p>
+</div>
+<script>
+(function () {   // reads the backtest's own Year column above, so it stays right when tools/make-record-backtest.js rewrites it
+  var FEE_MONTH = 199, fee = FEE_MONTH * 12;      // AEGIS's price: change it here if the price changes
+  var num = function (t) { var m = String(t).replace('−', '-').match(/-?\d+(\.\d+)?/); return m ? parseFloat(m[0]) : null; };
+  var years = [].slice.call(document.querySelectorAll('#backtest tr')).map(function (tr) {
+    var th = tr.querySelector('th[scope=row]'), td = tr.querySelectorAll('td');
+    return th && td.length > 2 ? { y: th.textContent.trim(), p: num(td[td.length - 2].textContent) } : null;
+  }).filter(function (x) { return x && x.p !== null; });
+  var since = null, note = document.querySelector('#backtest p.muted:last-of-type');
+  if (note) { var m = note.textContent.match(/Since August 2022 the backtest (made|lost) about (\d+)% a year/); if (m) since = (m[1] === 'lost' ? -1 : 1) * parseFloat(m[2]); }
+  var usd = function (v) { return (v < 0 ? '−$' : '$') + Math.round(Math.abs(v)).toLocaleString('en-US'); };
+  var input = document.getElementById('paysAmt'), out = document.getElementById('paysOut');
+  function show() {
+    var a = Math.max(0, Number(input.value) || 0);
+    if (!a || !years.length) { out.textContent = ''; return; }
+    var need = fee / a * 100, beat = years.filter(function (x) { return x.p > need; }), total = 0;
+    years.forEach(function (x) { total += a * x.p / 100 - fee; });
+    out.innerHTML = 'AEGIS costs <b>' + usd(fee) + ' a year</b>. To cover that, it has to make <b>' + (need >= 10 ? Math.round(need) : need.toFixed(1)) + '% a year</b> on ' + usd(a) + ' before you come out ahead. ' +
+      'Its backtest did that in <b>' + beat.length + ' of ' + years.length + ' years</b>' + (beat.length ? ' (' + beat.map(function (x) { return x.y; }).join(', ') + ')' : '') + '. ' +
+      'Starting each year with ' + usd(a) + ', a member would have ended <b class="' + (total >= 0 ? 'up' : 'down') + '">' + usd(total) + '</b> after the fee over ' + years[0].y + '–' + years[years.length - 1].y +
+      (since !== null ? ', and about <b class="' + (a * since / 100 - fee >= 0 ? 'up' : 'down') + '">' + usd(a * since / 100 - fee) + ' a year</b> at the backtest’s rate since August 2022 (' + since + '% a year).' : '.');
+  }
+  input.addEventListener('input', show); show();
+})();
+</script>
 </div>
 </div>
 
