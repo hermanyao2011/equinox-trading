@@ -303,6 +303,24 @@
   }
   .btn .beta, .mac-h .beta { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 5px; border: 1px solid currentColor; opacity: .75; margin-left: 4px; vertical-align: 2px; }
   .mac-h { margin: 46px 0 18px; font-size: 20px; }
+  /* real calls from the app (2026-12-11) */
+  .ex-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .ex { margin: 0; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); }
+  .ex a.ex-shot { display: block; position: relative; line-height: 0; }
+  .ex img { width: 100%; height: auto; display: block; }
+  .ex a.ex-shot::after { content: 'Full screenshot \2197'; position: absolute; right: 10px; bottom: 10px; line-height: 1; font-size: 12px; padding: 6px 9px; border-radius: 8px; background: rgba(6,6,7,.78); color: var(--text-2); border: 1px solid var(--border); opacity: 0; transition: opacity .2s; }
+  .ex a.ex-shot:hover::after, .ex a.ex-shot:focus-visible::after { opacity: 1; }
+  .ex figcaption { padding: 16px 20px 20px; color: var(--text-2); font-size: 14.5px; line-height: 1.55; }
+  .ex figcaption b { display: block; color: var(--text); font-weight: 600; font-size: 15.5px; margin: 8px 0 2px; }
+  .ex-res { display: inline-block; font-size: 12.5px; font-weight: 650; letter-spacing: .02em; padding: 4px 10px; border-radius: 999px; border: 1px solid; }
+  .ex-res.win { color: #2fb67c; border-color: rgba(47,182,124,.45); background: rgba(47,182,124,.08); }
+  .ex-res.miss { color: #ff6b6b; border-color: rgba(255,107,107,.45); background: rgba(255,107,107,.08); }
+  .ex.miss { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
+  .ex-truth { margin: 26px auto 0; max-width: 820px; border: 1px solid var(--border-strong); border-radius: 18px; padding: 24px 28px; background: rgba(214,180,110,.05); }
+  .ex-truth h3 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0 0 8px; color: var(--text); }
+  .ex-truth p { color: var(--text-2); margin: 0 0 10px; font-size: 15px; }
+  .ex-truth p:last-child { margin: 0; }
+  @media (max-width: 760px) { .ex-grid, .ex.miss { grid-template-columns: 1fr; } }
 </style>
 <script>
   // The opening animation plays once per visit: not for a section link such as #membership (the ads land there), and not for people who ask for less motion.
@@ -394,6 +412,43 @@
         <div><h4>Chart patterns</h4><ul><li>Double top and bottom</li><li>Head and shoulders</li><li>Bull and bear flags</li><li>Triangles and wedges</li><li>Channels and ranges</li></ul></div>
         <div><h4>Candles</h4><ul><li>Engulfing</li><li>Hammer, shooting star</li><li>Morning and evening star</li><li>Three soldiers, three crows</li></ul></div>
         <div><h4>Signals</h4><ul><li>Break of structure</li><li>Change of character</li><li>Failed breakout</li><li>RSI divergence</li><li>EMA crosses</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples">
+    <div class="wrap">
+      <div class="sec-h">
+        <p class="eyebrow">Real calls</p>
+        <h2>Calls that <em class="gold-text" style="font-style:italic">worked</em>, and one that didn’t</h2>
+        <p>Pictures straight from the app on December 11, 2026. On each chart we took the most recent call that reached its target, and the most recent one on the S&amp;P that was stopped out. We picked these to show what a good call looks like. They aren’t typical: see how often calls work below.</p>
+      </div>
+      <div class="ex-grid">
+        <figure class="ex">
+          <a class="ex-shot" href="calls/es-15m-win-full.jpg" target="_blank" rel="noopener" aria-label="S&amp;P 500 futures (ES) · 15-minute chart: open the full screenshot"><img src="calls/es-15m-win.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="ES 15-minute chart in EQUINOX TRADING: a shooting star sell call with its entry, stop and target lines, and price falling to the target"></a>
+          <figcaption><span class="ex-res win">✓ Reached its target · +1.3R</span><b>S&amp;P 500 futures (ES) · 15-minute chart</b>A <i>shooting star</i> sell call on the 8:30 am Pacific bar, Dec 11. Entry 7,110.00, stop 7,132.44, target 7,081.72.</figcaption>
+        </figure>
+        <figure class="ex">
+          <a class="ex-shot" href="calls/nq-15m-win-full.jpg" target="_blank" rel="noopener" aria-label="Nasdaq 100 futures (NQ) · 15-minute chart: open the full screenshot"><img src="calls/nq-15m-win.jpg" width="1200" height="656" loading="lazy" decoding="async" alt="NQ 15-minute chart in EQUINOX TRADING: a buy call at the buy line with its entry, stop and target lines, and price rising through the target"></a>
+          <figcaption><span class="ex-res win">✓ Reached its target · +1.7R</span><b>Nasdaq 100 futures (NQ) · 15-minute chart</b>A buy call when price dipped to the app’s buy line, on the 6:30 am Pacific bar, Dec 11. Entry 26,024.25, stop 25,965.16, target 26,104.31.</figcaption>
+        </figure>
+        <figure class="ex">
+          <a class="ex-shot" href="calls/spx-1h-win-full.jpg" target="_blank" rel="noopener" aria-label="S&amp;P 500 index (SPX) · 1-hour chart: open the full screenshot"><img src="calls/spx-1h-win.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="SPX 1-hour chart in EQUINOX TRADING: a trend pullback sell call with its entry, stop and target lines, and price falling to the target"></a>
+          <figcaption><span class="ex-res win">✓ Reached its target · +1.9R</span><b>S&amp;P 500 index (SPX) · 1-hour chart</b>A <i>trend pullback</i> sell call on the 8:30 am Pacific bar, Dec 9. Entry 7,243.52, stop 7,294.89, target 7,141.88.</figcaption>
+        </figure>
+        <figure class="ex">
+          <a class="ex-shot" href="calls/btc-1h-win-full.jpg" target="_blank" rel="noopener" aria-label="Bitcoin (BTCUSD) · 1-hour chart: open the full screenshot"><img src="calls/btc-1h-win.jpg" width="1200" height="701" loading="lazy" decoding="async" alt="Bitcoin 1-hour chart in EQUINOX TRADING: a trend pullback sell call with its entry, stop and target lines, and price falling to the target"></a>
+          <figcaption><span class="ex-res win">✓ Reached its target · +1.1R</span><b>Bitcoin (BTCUSD) · 1-hour chart</b>A <i>trend pullback</i> sell call on the 4:00 am Pacific bar, Dec 11. Entry 46,727.40, stop 47,243.94, target 46,160.11.</figcaption>
+        </figure>
+        <figure class="ex miss">
+          <a class="ex-shot" href="calls/es-15m-miss-full.jpg" target="_blank" rel="noopener" aria-label="And one that didn’t: S&amp;P 500 futures (ES) · 15-minute chart: open the full screenshot"><img src="calls/es-15m-miss.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="ES 15-minute chart in EQUINOX TRADING: a morning star buy call with its entry, stop and target lines, and price falling to the stop"></a>
+          <figcaption><span class="ex-res miss">✗ Stopped out · −1.0R</span><b>And one that didn’t: S&amp;P 500 futures (ES) · 15-minute chart</b>A <i>morning star</i> buy call on the 12:30 pm Pacific bar, Dec 11. Entry 7,085.50, stop 7,065.58, target 7,115.29. Price turned down and hit the stop two bars later. Losses like this are the most common result.</figcaption>
+        </figure>
+      </div>
+      <div class="ex-truth">
+        <h3>How often calls work</h3>
+        <p>Most don’t. In our study of about 76,000 past calls on 5 coins and 4 futures, on 5-minute to 1-hour charts, about 44% of calls with a target as far away as their stop reached it, and about 27% with a target twice as far. Taken together they came out close to even before fees and behind after fees. That’s why the app shows the odds on every call and each chart’s own record in its Record tab. It reads charts for you; it doesn’t make money on its own.</p>
+        <p class="note-sm">R is what a trade risked: +1.3R means it made 1.3 times what it would have lost at its stop, and −1.0R means the stop was hit. Results are the app’s own replay of each call (in at the next bar’s open, out at the stop or the target), before fees and slippage, so they can differ a little from the plan’s reward : risk. Futures and index prices are delayed 10–15 minutes. Past calls don’t predict future ones. Not financial advice.</p>
       </div>
     </div>
   </section>
