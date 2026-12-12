@@ -180,7 +180,11 @@
       linear-gradient(160deg, #c9d2de 0%, #5d6672 40%, #2a2e35 70%, #d6b46e 100%) border-box; }
   .aegis .price .amt.invite { font-size: 46px; line-height: 58px; font-style: italic; padding-right: .06em; }
   .aegis .price .amt { background: linear-gradient(135deg, #eef2f7 0%, #aab4c2 50%, #d6b46e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .aegis .plan-btn { border-color: #6d7682; color: #e6ebf2; }
+  .aegis .plan-btn { background: linear-gradient(135deg, #f1f4f8 0%, #bcc5d1 55%, #8e98a6 100%); color: #0d0f12; border-color: transparent; box-shadow: 0 16px 40px -18px rgba(170,186,208,.6); }
+  .aegis .plan-btn:hover { color: #0d0f12; box-shadow: 0 20px 50px -14px rgba(170,186,208,.8); }
+  .pc-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 20px 0 0; font-size: 13.5px; }
+  .pc-links .tr-link { margin: 0; font-size: 13.5px; } .pc-links .tr-link i { width: 24px; height: 24px; font-size: 10px; }
+  .ribbon.steel { background: linear-gradient(135deg, #f1f4f8 0%, #bcc5d1 55%, #8e98a6 100%); color: #0d0f12; }
   .pcard .note-sm { color: var(--text-3); font-size: 12.5px; margin: 18px 0 0; }
   /* the AEGIS preview: a poster with a steel edge going round; the video plays in a lightbox only when asked */
   .steel-text { font-style: italic; background: linear-gradient(135deg, #f6f8fb 0%, #b4bdca 38%, #6c7684 58%, #d9dfe7 78%, #d6b46e 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
@@ -518,21 +522,20 @@
           <a class="btn gold plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=ultra">Get Ultra · $100 a month</a>
         </article>
         <article class="pcard aegis">
+          <div class="ribbon steel">By invitation · 1,000 seats</div>
           <h3>AEGIS</h3>
           <p class="for">One switch. It trades by itself.</p>
-          <div class="price"><span class="amt">$199</span><span class="per">per month · by invitation · 1,000 seats</span></div>
+          <div class="price"><span class="amt">$199</span><span class="per">per month</span></div>
           <ul class="feat">
             <li><span>Everything in Ultra</span></li>
-            <li><span>One switch, no settings<small>Paper or real money. It buys 55-day breakouts and keeps a rising stop on Coinbase.</small></span></li>
-            <li><span>Sits out bear markets<small>It buys only while Bitcoin is above its 200-day average. Backtest: −1% in 2018 and 0% in 2022, when Bitcoin fell 73% and 64%. It can lag a rally too: +25% in 2024, when Bitcoin rose 121%. <a href="record.html#backtest">Every year</a></small></span></li>
-            <li><span>Smaller losses, larger winners<small>Backtest 2018–2026, after fees, coins picked as it went: about 1 in 4 trades won; winners about 6× losers (4× since 2022). <a href="record.html">How it was tested</a></small></span></li>
-            <li><span>A kill switch<small>Sells everything and stops at once</small></span></li>
-            <li><span>A public record<small>Our account’s trades, losses included. <a href="record.html">See it</a></small></span></li>
-            <li><span>TradingView alerts<small>Buy alerts open, sell alerts close</small></span></li>
-            <li><span>Trade-only Coinbase key<small>It can’t withdraw, deposit or transfer</small></span></li>
+            <li><span>Paper or real money<small>It buys 55-day breakouts and keeps a rising stop on Coinbase. Three risk modes.</small></span></li>
+            <li><span>Sits out bear markets<small>It buys only while Bitcoin is above its 200-day average. Backtest: −1% in 2018 and 0% in 2022, when Bitcoin fell 73% and 64%. It lags rallies too: +25% in 2024 against Bitcoin’s +121%.</small></span></li>
+            <li><span>Smaller losses, larger winners<small>Backtest 2018–2026, after fees: about 1 in 4 trades won; winners about 6× losers (4× since 2022).</small></span></li>
+            <li><span>Kill switch and trade-only key<small>One button sells everything and stops it. The key can’t withdraw, deposit or transfer.</small></span></li>
+            <li><span>TradingView alerts and a public record<small>Buy alerts open, sell alerts close. Our account’s trades, losses included.</small></span></li>
           </ul>
-          <button class="tr-link" type="button" data-trailer><i aria-hidden="true">▶</i>Watch the 46-second preview</button>
-          <p class="note-sm">AEGIS follows fixed rules; it doesn’t predict prices. Most of its trades lose, and it relies on a few big winners. Its fee is $2,388 a year whatever it makes: on $25,000 it has to make 9.6% a year to cover that, on $100,000 2.4%. <a href="record.html#pays">Check your amount</a>.</p>
+          <p class="pc-links"><button class="tr-link" type="button" data-trailer><i aria-hidden="true">▶</i>46-second preview</button><a href="record.html">See the record</a></p>
+          <p class="note-sm">AEGIS follows fixed rules and doesn’t predict prices. Most of its trades lose; a few big winners carry it. Its fee is $2,388 a year whatever it makes, so on $25,000 it has to make 9.6% a year just to cover that (2.4% on $100,000). <a href="record.html#pays">Check your amount</a>.</p>
           <a class="btn plan-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScPmeIW1VktS3H8Qiu93JE0QkLaNXiMgvtxWeUCRfDo2VisAQ/viewform" target="_blank" rel="noopener">Apply for an invite</a>
         </article>
       </div>
