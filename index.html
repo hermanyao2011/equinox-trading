@@ -328,6 +328,20 @@
   .ex-truth p { color: var(--text-2); margin: 0 0 10px; font-size: 15px; }
   .ex-truth p:last-child { margin: 0; }
   @media (max-width: 760px) { .ex-grid, .ex.miss { grid-template-columns: 1fr; } }
+  /* the price and the refund beside the buttons, a note for phone visitors, the "burned before" cards (2026-12-14) */
+  .offer { margin: 18px 0 0; color: var(--text-2); font-size: 14.5px; }
+  .offer span { white-space: nowrap; }
+  .offer span + span::before { content: '·'; margin: 0 10px; color: var(--text-3); }
+  .offer a { color: var(--gold-hi); }
+  .final .offer { margin-top: 22px; }
+  .phone-only { display: none; }
+  @media (hover: none) and (pointer: coarse) {
+    .phone-only { display: block; max-width: 520px; margin: 0 auto 22px; padding: 16px 18px; border: 1px solid var(--border-strong); border-radius: 14px; background: rgba(214,180,110,.06); color: var(--text-2); font-size: 15px; }
+    .phone-only b { color: var(--gold-hi); }
+    .phone-only .btn { margin-top: 12px; }
+  }
+  .burned .card h3 { font-style: italic; }
+  .burned .card b { color: var(--text); font-weight: 600; }
 </style>
 <script>
   // The opening animation plays once per visit: not for a section link such as #membership (the ads land there), and not for people who ask for less motion.
@@ -380,7 +394,8 @@
     <div class="wrap">
       <p class="eyebrow rise">A companion for TradingView · Windows · Mac (beta)</p>
       <h1 class="rise d1">Every pattern, <em>read as it forms.</em></h1>
-      <p class="lede rise d2">EQUINOX TRADING watches your markets and tells you what the chart is doing: the patterns, the signals and the levels that matter, as each bar closes. Its trade calls come from one rule, tested after fees, on daily crypto charts.</p>
+      <p class="lede rise d2">Open it beside TradingView and it tells you what the chart is doing, in plain words: the patterns, the signals and the levels that matter, as each bar closes. Its buy calls come from one rule we tested after fees, and we show that rule’s losing years too.</p>
+      <div class="phone-only rise d3"><b>On your phone?</b> EQUINOX TRADING runs on Windows and Mac computers. Join the Discord now, then download the app when you’re back at your computer.<br><a class="btn gold sm" href="https://discord.gg/eqx" target="_blank" rel="noopener">Join the Discord</a></div>
       <div class="cta-row rise d3">
         <a class="btn gold" data-store href="https://apps.microsoft.com/detail/9NBBLTPVD6BG" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
@@ -390,6 +405,7 @@
         <a class="btn" data-download-mac href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Mac.dmg">Download for Mac <span class="beta">beta</span></a>
         <a class="btn" href="#install">How to install</a>
       </div>
+      <p class="offer rise d4"><span>Free to download</span><span>Plans from $20 a month</span><span><a href="refunds.html">7-day money-back guarantee</a></span></p>
       <p class="meta rise d4"><span id="dlMeta">Windows 10 and 11: version 1.7.18 in the Microsoft Store, or 1.7.19 as a zip (139 MB) · Mac, macOS 13 or newer: 1.7.19 (232 MB, beta)</span></p>
       <div class="stage rise d5" id="stage">
         <figure class="shot">
@@ -399,6 +415,20 @@
       </div>
     </div>
   </div>
+
+  <section id="why" class="burned">
+    <div class="wrap">
+      <div class="sec-h">
+        <h2>Made for traders who’ve been <em class="gold-text" style="font-style:italic">burned before</em></h2>
+        <p>Sound familiar? Here’s what the app gives you for each.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>“That group only posts its wins.”</h3><p><b>Check calls</b> replays anyone’s calls on real past prices, after fees and slippage, and shows how many made money and the longest losing run. Paste every call, losers included.</p></div>
+        <div class="card"><h3>“I’ve stared at this chart for an hour.”</h3><p>The <b>market read</b> sums up what the chart shows in a few plain sentences: the trend, momentum, volatility and the nearest support and resistance. Patterns it finds are drawn on the chart with their levels.</p></div>
+        <div class="card"><h3>“One trade wiped out my week.”</h3><p>Every buy call from the <b>daily rule</b> comes with a stop and a size, set so the stop loses about 1% of your money. A fast market can still fill a stop lower.</p></div>
+      </div>
+    </div>
+  </section>
 
   <section id="features">
     <div class="wrap">
@@ -428,8 +458,8 @@
     <div class="wrap">
       <div class="sec-h">
         <p class="eyebrow">Why one rule</p>
-        <h2>Patterns for reading, <em class="gold-text" style="font-style:italic">one rule</em> for calls</h2>
-        <p>Since version 1.7.11 the app’s buy calls come from one rule, on daily crypto charts. Everything else it finds is chart reading. Here’s why, and how to hold anyone else’s calls to the same standard.</p>
+        <h2>We checked our own calls <em class="gold-text" style="font-style:italic">first</em></h2>
+        <p>We replayed the app’s own calls on past prices, after fees. One rule held up, so it’s the only one the app still calls; everything else it finds is chart reading. Here’s what we found, the parts that didn’t work included, and how to hold anyone else’s calls to the same standard.</p>
       </div>
       <div class="ex-truth">
         <h3>Pattern signals didn’t pay after fees</h3>
@@ -472,8 +502,8 @@
     <div class="wrap">
       <div class="sec-h">
         <p class="eyebrow">Membership</p>
-        <h2>Three ways in</h2>
-        <p>The download is free. Pick a plan, pay on Stripe’s secure checkout, and your access key arrives by email.</p>
+        <h2>Pick a plan. <em class="gold-text" style="font-style:italic">Change your mind within 7 days.</em></h2>
+        <p>The download is free. Pay on Stripe’s secure checkout and your access key arrives by email within a minute. If it isn’t for you, email us within 7 days of your first payment and we refund it in full.</p>
       </div>
       <div class="plans">
         <article class="pcard">
@@ -489,7 +519,7 @@
             <li><span>No repainting<small>Signals fire only when a bar closes and never change afterwards</small></span></li>
             <li><span>Runs beside TradingView<small>Pick the same symbol and timeframe and let it watch</small></span></li>
           </ul>
-          <p class="note-sm">Renews automatically every month at $20 until you cancel. Cancel any time online on your subscription page. Not for you? Email us within 7 days of your first payment for a full refund.</p>
+          <p class="note-sm">Not for you? Email us within 7 days of your first payment for a full refund. Renews automatically every month at $20 until you cancel; cancel any time online on your subscription page.</p>
           <a class="btn plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=pro">Get Pro · $20 a month</a>
         </article>
         <article class="pcard featured">
@@ -505,7 +535,7 @@
             <li><span>Background alerts across your whole watchlist<small>Every symbol is scanned, even from the tray with the window closed</small></span></li>
             <li><span>Your speakers or headset<small>Choose where calls play, and how loud</small></span></li>
           </ul>
-          <p class="note-sm">Renews automatically every month at $100 until you cancel. Cancel any time online on your subscription page. Not for you? Email us within 7 days of your first payment for a full refund.</p>
+          <p class="note-sm">Not for you? Email us within 7 days of your first payment for a full refund. Renews automatically every month at $100 until you cancel; cancel any time online on your subscription page.</p>
           <a class="btn gold plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=ultra">Get Ultra · $100 a month</a>
         </article>
         <article class="pcard aegis">
@@ -577,6 +607,7 @@
       </div>
       <div class="faq">
         <details><summary>Is this financial advice?</summary><p>No. EQUINOX TRADING is rule-based pattern detection for education and screening. It does not predict prices, and patterns fail often. The daily rule’s buy calls follow fixed rules: most of its trades lose, and it lost money in some years of its backtest. The levels on each signal are textbook levels for the pattern, not recommendations.</p></details>
+        <details><summary>Will it make me money?</summary><p>Nothing honest can promise that, and you should be wary of anyone who does. EQUINOX TRADING reads every chart for you in plain words, calls buys only from the one rule that made money after fees in our 2018–2026 backtest, and puts a stop and a size on each call so a loss at the stop is about 1% of your money. That rule still lost money in 2018 and 2025, and about 3 in 4 of its trades lost; a few big winners carried it. Backtests are hypothetical and don’t predict future results. If it isn’t for you, email us within 7 days of your first payment for a full refund.</p></details>
         <details><summary>Does it place trades or connect to my broker?</summary><p>Pro and Ultra: no. They never place trades and have no access to any trading account; they only read public price data. AEGIS can trade on your own Coinbase account. Switch it on with paper or real money and it trades by itself: it buys a coin when it breaks out to a 55-day high and keeps a stop on Coinbase that it raises every day, until you switch it off or press the kill switch. You can also place a trade yourself with the Trade button: at the daily rule’s stop on days that rule says buy, or at a stop you type. For real money you connect a Coinbase API key with View and Trade permissions (AEGIS refuses any key that could withdraw, deposit or transfer money), and you type REAL MONEY once before AEGIS trades it by itself. The key is encrypted on your PC and never sent to us. In our tests, trading every one of the app’s chart signals automatically lost money once fees were paid, so AEGIS doesn’t trade them and the app doesn’t call them as trades; its breakout rule, the one the app’s buy calls come from, did better in the same tests but still lost money in some years.</p></details>
         <details><summary>What do I get with AEGIS for $199 a month?</summary><p>Everything in Ultra, plus AEGIS: it trades by itself on your own Coinbase account by fixed rules. It buys a coin that breaks out to a 55-day high, only while Bitcoin is above its 200-day average; sizes each trade so its first stop loses about 1% of the money you gave it; and keeps a rising stop on Coinbase for every position. You choose paper or real money and how much it may use. You also get a Trade button for your own Coinbase trades, a kill switch, TradingView alerts, the <a href="record.html">public record</a> of our own account, and a <a href="refunds.html#aegis">90-day guarantee</a>. AEGIS is limited to 1,000 members for now.</p></details>
         <details><summary>Can AEGIS withdraw or move my money?</summary><p>No. AEGIS only accepts a Coinbase key that can trade but can’t withdraw, deposit or transfer, and refuses any key that can. It can only buy, sell and cancel orders (and, if you tick the box, swap US dollars for USDC and back inside your account). It doesn’t trade real money by itself until you type REAL MONEY, and you can switch it off or press the kill switch at any time. A trade you place yourself buys when you press Buy in its ticket.</p></details>
@@ -610,6 +641,7 @@
           Join the Discord
         </a>
       </div>
+      <p class="offer"><span>Free to download</span><span>Plans from $20 a month</span><span><a href="refunds.html">7-day money-back guarantee</a></span></p>
     </div>
   </div>
 </main>
