@@ -109,6 +109,8 @@
   .feat small { display: block; color: var(--text-3); font-size: 12.5px; }
   .pcard .feat { flex: 1; align-content: start; }
   .plan-btn { margin-top: 26px; width: 100%; }
+  .plan-form { margin: 0; }   /* the Pro and Ultra buttons post to the checkout: opening a link makes no Stripe session (2026-12-24) */
+  button.btn { font-family: inherit; line-height: inherit; }
   .note a { color: var(--gold-hi); }
   .faq a { color: var(--gold-hi); }
   .note { max-width: 840px; margin: 26px auto 0; text-align: center; color: var(--text-2); border: 1px solid var(--border-strong); background: rgba(214,180,110,.06); border-radius: 14px; padding: 16px 22px; font-size: 15px; }
@@ -529,7 +531,7 @@
             <li><span>Runs beside TradingView<small>Pick the same symbol and timeframe and let it watch</small></span></li>
           </ul>
           <p class="note-sm">Free for 7 days, then $20 a month, renewing every month until you cancel. Cancel before the trial ends and you pay nothing; cancel any time online on your subscription page. Not for you after your first payment? Email us within 7 days of it for a full refund.</p>
-          <a class="btn plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=pro">Try Pro free for 7 days</a>
+          <form class="plan-form" method="post" action="https://pay.equinoxtrading.net/checkout" rel="nofollow"><input type="hidden" name="plan" value="pro"><input type="hidden" name="from" value="index"><button class="btn plan-btn" type="submit">Try Pro free for 7 days</button></form>
         </article>
         <article class="pcard featured">
           <div class="ribbon">Most complete</div>
@@ -545,7 +547,7 @@
             <li><span>Your speakers or headset<small>Choose where calls play, and how loud</small></span></li>
           </ul>
           <p class="note-sm">Free for 7 days, then $100 a month, renewing every month until you cancel. Cancel before the trial ends and you pay nothing; cancel any time online on your subscription page. Not for you after your first payment? Email us within 7 days of it for a full refund.</p>
-          <a class="btn gold plan-btn" href="https://pay.equinoxtrading.net/checkout?plan=ultra">Try Ultra free for 7 days</a>
+          <form class="plan-form" method="post" action="https://pay.equinoxtrading.net/checkout" rel="nofollow"><input type="hidden" name="plan" value="ultra"><input type="hidden" name="from" value="index"><button class="btn gold plan-btn" type="submit">Try Ultra free for 7 days</button></form>
         </article>
         <article class="pcard aegis">
           <div class="ribbon steel">By invitation · 1,000 seats</div>
@@ -678,6 +680,8 @@
   }
   // coming back from a checkout that was cancelled
   if (/[?&]checkout=cancelled/.test(location.search)) { document.getElementById('cancelNote').hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
+  // sent here by the free call checker: the plan buttons tag their checkout "check" (only the page's name)
+  if (/[?&]from=check(&|$)/.test(location.search)) { document.querySelectorAll('.plan-form input[name=from]').forEach(function (i) { i.value = 'check'; }); history.replaceState(null, '', location.pathname + location.hash); }
 
   var REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
