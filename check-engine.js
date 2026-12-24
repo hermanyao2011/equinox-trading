@@ -1,5 +1,5 @@
 /* EQUINOX TRADING free call checker: replays trade calls on public Coinbase candles, in the visitor's browser.
-   Cautious on purpose: starts at the first full 15-minute bar after the call, fills only at the stated entry,
+   Cautious on purpose: starts at the first full 15-minute bar at or after the call, fills only at the stated entry,
    and counts the stop whenever one bar can't show which level came first. */
 (function (root) {
   'use strict';
@@ -39,7 +39,7 @@
 
   // load(coin, startSec, endSec) resolves to bars {t,l,h,o,c}, oldest first
   async function replay(call, load, cost, nowSec) {
-    var start = Math.ceil((call.t + 1) / BAR) * BAR, filled = 0, last = null, cur = start, seen = 0;
+    var start = Math.ceil(call.t / BAR) * BAR, filled = 0, last = null, cur = start, seen = 0;
     while (true) {
       var limit = filled ? filled + HOLD_DAYS * 86400 : start + FILL_DAYS * 86400;
       // only bars that have finished

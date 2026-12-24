@@ -351,7 +351,7 @@
 </style>
 <script>
   // The opening animation plays once per visit: not for a section link such as #membership (the ads land there), and not for people who ask for less motion.
-  (function () { try { if (location.hash || sessionStorage.getItem('eqxIntro') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; sessionStorage.setItem('eqxIntro', '1'); document.documentElement.classList.add('intro-on'); } catch (e) {} })();
+  (function () { try { if (location.hash || sessionStorage.getItem('eqxIntro') || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.matchMedia('(hover: none) and (pointer: coarse)').matches) return; sessionStorage.setItem('eqxIntro', '1'); document.documentElement.classList.add('intro-on'); } catch (e) {} })();
 </script>
 </head>
 <body>

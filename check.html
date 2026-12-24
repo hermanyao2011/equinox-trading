@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free trade call checker: did those calls make money? · EQUINOX TRADING</title>
 <meta name="description" content="Paste up to 10 crypto trade calls and see how each would have done on real past prices, after fees. Free, no sign-up, runs in your browser.">
-<link rel="canonical" href="https://equinoxtrading.net/check.html">
+<link rel="canonical" href="https://equinoxtrading.net/check">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://equinoxtrading.net/check.html">
+<meta property="og:url" content="https://equinoxtrading.net/check">
 <meta property="og:title" content="Did those trade calls really make money?">
 <meta property="og:description" content="Paste up to 10 crypto trade calls and see how each would have done on real past prices, after fees. Free, no sign-up, runs in your browser.">
 <meta property="og:image" content="https://equinoxtrading.net/app.png">
@@ -97,7 +97,7 @@
   <section class="panel">
     <h2>How each call is judged</h2>
     <ul class="rules">
-      <li>It uses Coinbase’s 15-minute prices, starting with the first full bar after the call.</li>
+      <li>It uses Coinbase’s 15-minute prices, starting with the first full bar at or after the call.</li>
       <li>The call has 3 days to reach its entry. If it never does, it isn’t counted.</li>
       <li>If a single bar touches both the stop and the target, it counts as the stop.</li>
       <li>In the bar where the entry fills, reaching the target doesn’t count, because it may have come first.</li>
@@ -157,7 +157,7 @@
         el('td', has ? pct(r.pct) : 'Not counted', has ? (r.pct > 0 ? 'up' : 'down') : ''));
       body.append(tr);
     });
-    share = (example ? 'Example with made-up calls: ' : '') + 'I checked ' + calls.length + ' trade call' + (calls.length === 1 ? '' : 's') + ' on real past prices. ' + s.wins + ' of ' + s.closed + ' finished made money after costs (' + cost + '% per side). Average ' + pct(s.avg) + ' per call.' + (s.closed < 30 ? ' Small sample.' : '') + ' https://equinoxtrading.net/check.html';
+    share = (example ? 'Example with made-up calls: ' : '') + 'I checked ' + calls.length + ' trade call' + (calls.length === 1 ? '' : 's') + ' on real past prices. ' + s.wins + ' of ' + s.closed + ' finished made money after costs (' + cost + '% per side). Average ' + pct(s.avg) + ' per call.' + (s.closed < 30 ? ' Small sample.' : '') + ' https://equinoxtrading.net/check';
     $('copy').hidden = !s.closed; $('copy').textContent = 'Copy the result';
     $('out').hidden = false; $('verdict').focus({ preventScroll: true }); $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }
