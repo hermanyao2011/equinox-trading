@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free trade call checker: did those calls make money? · EQUINOX TRADING</title>
+<meta name="description" content="Paste up to 10 crypto trade calls and see how each would have done on real past prices, after fees. Free, no sign-up, runs in your browser.">
+<link rel="canonical" href="https://equinoxtrading.net/check.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://equinoxtrading.net/check.html">
+<meta property="og:title" content="Did those trade calls really make money?">
+<meta property="og:description" content="Paste up to 10 crypto trade calls and see how each would have done on real past prices, after fees. Free, no sign-up, runs in your browser.">
+<meta property="og:image" content="https://equinoxtrading.net/app.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060607">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Crect x='7' y='14' width='4' height='11' fill='%23a8843f'/%3E%3Crect x='14' y='10' width='4' height='12' fill='%23d6b46e'/%3E%3Crect x='21' y='6' width='4' height='11' fill='%23f0d9a0'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #060607; --surface: #0f0f11; --raise: #17161a;
+    --border: rgba(214,180,110,0.14); --border-strong: rgba(214,180,110,0.32);
+    --text: #f2ede3; --text-2: #a39d91; --text-3: #8f877b;
+    --gold: #d6b46e; --gold-hi: #f0d9a0; --gold-lo: #a8843f;
+    --gold-grad: linear-gradient(135deg, #f3e2b3 0%, #d6b46e 45%, #a8843f 100%);
+    --serif: "Cormorant Garamond", "Bodoni MT", Didot, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1100px 620px at 50% -6%, #211a10 0%, #0b0a0a 56%, var(--page) 100%) no-repeat var(--page); color: var(--text); font: 16px/1.6 var(--sans); }
+  a { color: var(--gold); text-underline-offset: 4px; } a:hover { color: var(--gold-hi); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .wordmark { font-family: var(--serif); font-size: 17px; letter-spacing: .2em; color: var(--gold); text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 6vw, 60px); line-height: 1.08; margin: 48px 0 16px; text-wrap: balance; }
+  h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.2; margin: 0 0 12px; }
+  .lede { color: var(--text-2); font-size: 18px; max-width: 620px; margin: 0 0 32px; }
+  .panel { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); padding: 24px; margin: 0 0 24px; }
+  label { display: block; font-weight: 600; margin: 0 0 6px; }
+  .hint { color: var(--text-2); font-size: 14px; margin: 0 0 12px; }
+  textarea, input { background: #09090a; color: var(--text); border: 1px solid var(--border-strong); border-radius: 10px; font: 14px/1.7 ui-monospace, Consolas, Menlo, monospace; padding: 12px 14px; }
+  textarea { width: 100%; min-height: 150px; resize: vertical; white-space: pre; overflow-x: auto; }
+  input { width: 92px; padding: 8px 10px; }
+  .row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-top: 16px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; padding: 12px 22px; font: 650 15px/1.4 var(--sans); text-decoration: none; border: 1px solid var(--border-strong); color: var(--gold-hi); background: rgba(255,255,255,.02); cursor: pointer; }
+  .btn:hover { background: rgba(214,180,110,.1); } .btn[disabled] { opacity: .55; cursor: default; }
+  .btn.gold { background: var(--gold-grad); color: #17130a; border-color: transparent; } .btn.gold:hover { color: #17130a; filter: brightness(1.06); }
+  .btn.sm { padding: 8px 14px; font-size: 14px; }
+  #status { min-height: 26px; color: var(--text-2); margin: 14px 0 0; }
+  .verdict { font-family: var(--serif); font-size: clamp(27px, 4.4vw, 38px); line-height: 1.2; margin: 0 0 8px; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px 36px; margin: 18px 0; padding: 0; }
+  .stats dt { color: var(--text-2); font-size: 14px; } .stats dd { margin: 0; font-size: 21px; font-variant-numeric: tabular-nums; }
+  .up { color: #35c186; } .down { color: #ff7b7b; }
+  .tbl { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  th, td { text-align: left; padding: 10px 14px 10px 0; border-bottom: 1px solid var(--border); vertical-align: top; } th { color: var(--text-2); font-weight: 600; }
+  td:last-child, th:last-child { text-align: right; padding-right: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .cta { border-color: var(--border-strong); background: rgba(214,180,110,.06); } .cta p { color: var(--text-2); margin: 0 0 18px; }
+  .rules li { margin: 0 0 8px; color: var(--text-2); } .rules { padding-left: 20px; margin: 0; }
+  footer { color: var(--text-2); font-size: 13.5px; padding: 24px 0 56px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) { .wordmark { font-size: 13px; letter-spacing: .1em; } .wrap { padding: 0 18px; } .panel { padding: 18px; } h1 { margin-top: 32px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="wordmark" href="./"><svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="13" width="5" height="13" rx="1" fill="#a8843f"/><rect x="13.5" y="8" width="5" height="14" rx="1" fill="#d6b46e"/><rect x="22" y="3" width="5" height="13" rx="1" fill="#f0d9a0"/></svg> EQUINOX TRADING</a><a class="btn sm" href="./#membership">See plans</a></div></header>
+<main class="wrap">
+  <h1>Did those trade calls really make money?</h1>
+  <p class="lede">Paste up to 10 crypto calls. Each one is replayed on real past prices, after fees. Free, with no sign-up.</p>
+
+  <form class="panel" id="form">
+    <label for="calls">Calls, one per line</label>
+    <p class="hint" id="fmt">Date and time in UTC, coin, long or short, entry, stop, target. Include the losers, or the answer means nothing.</p>
+    <textarea id="calls" aria-describedby="fmt" spellcheck="false" autocapitalize="off" placeholder="2026-12-01 14:30, BTC, long, 50000, 48500, 53000"></textarea>
+    <div class="row">
+      <div><label for="cost">Cost per side, %</label><input id="cost" inputmode="decimal" value="0.65" aria-describedby="costh"></div>
+      <button class="btn gold" id="go" type="submit">Check these calls</button>
+      <button class="btn" id="ex" type="button">Try an example</button>
+    </div>
+    <p class="hint" id="costh" style="margin:12px 0 0">Cost covers the exchange fee and slippage on each buy and each sell. 0.65 is a starting guess; use your own exchange’s fee.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <section class="panel" id="out" hidden aria-label="Result">
+    <p class="verdict" id="verdict" tabindex="-1"></p>
+    <p class="hint" id="caveat"></p>
+    <dl class="stats" id="stats"></dl>
+    <div class="tbl"><table><thead><tr><th>Call</th><th>What happened</th><th>After costs</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="row"><button class="btn sm" id="copy" type="button">Copy the result</button></div>
+  </section>
+
+  <section class="panel cta">
+    <h2>Need to check more than 10?</h2>
+    <p>Check calls is built into the EQUINOX TRADING desktop app for Windows and Mac (beta), along with a plain-language read of every chart. Pro is free for 7 days, then $20 a month. You enter a card, and pay nothing if you cancel before the trial ends.</p>
+    <a class="btn gold" href="./#membership">Start the 7-day trial</a>
+  </section>
+
+  <section class="panel">
+    <h2>How each call is judged</h2>
+    <ul class="rules">
+      <li>It uses Coinbase’s 15-minute prices, starting with the first full bar after the call.</li>
+      <li>The call has 3 days to reach its entry. If it never does, it isn’t counted.</li>
+      <li>If a single bar touches both the stop and the target, it counts as the stop.</li>
+      <li>In the bar where the entry fills, reaching the target doesn’t count, because it may have come first.</li>
+      <li>If the price jumps past the stop, the exit is the worse price.</li>
+      <li>After 30 days with neither level reached, the call closes at the last price.</li>
+      <li>Shorts leave out borrowing and funding costs. Leverage isn’t included.</li>
+      <li>Your calls stay in your browser. Coinbase receives the coin and dates to look up, and sees your internet address.</li>
+    </ul>
+  </section>
+</main>
+<footer><div class="wrap">For education only. Not financial advice. Past results, real or simulated, don’t predict future ones, and trading can lose money. EQUINOX TRADING is independent of Coinbase and TradingView.<br><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refunds.html">Refunds</a> · <a href="mailto:support@equinoxtrading.net">support@equinoxtrading.net</a></div></footer>
+<script src="check-engine.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, E = window.EQX, busy = false, share = '';
+  var load = E.coinbase(function (u) { return fetch(u); }, function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); });
+  var pct = function (x) { return (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(x).toFixed(2) + '%'; };
+  var when = function (t) { return new Date(t * 1000).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }); };
+  var el = function (tag, text, cls) { var n = document.createElement(tag); n.textContent = text; if (cls) n.className = cls; return n; };
+  var words = { stop: 'Hit the stop', target: 'Reached the target', time: 'Closed after 30 days', unfilled: 'Never reached its entry', waiting: 'Still waiting for its entry', open: 'Still open', nodata: 'No prices for that time' };
+  function lock(b) { busy = b; $('go').disabled = $('ex').disabled = b; }
+  function say(t) { $('status').textContent = t; }
+
+  async function run(example) {
+    if (busy) return;
+    var now = Math.floor(Date.now() / 1000), calls = E.parse($('calls').value, now), cost = parseFloat($('cost').value);
+    $('out').hidden = true;
+    if (!calls.length) { say('Paste at least one call first.'); $('calls').focus(); return; }
+    if (calls.length > E.MAX_CALLS) { say('This page checks up to 10 calls at a time. You pasted ' + calls.length + '.'); return; }
+    for (var k = 0; k < calls.length; k++) if (calls[k].error) { say('Line ' + (k + 1) + ': ' + calls[k].error); $('calls').focus(); return; }
+    if (!(cost >= 0 && cost <= 5)) { say('Cost per side should be between 0 and 5.'); $('cost').focus(); return; }
+    lock(true);
+    var res = [];
+    try {
+      calls.sort(function (a, b) { return a.t - b.t; });
+      for (var i = 0; i < calls.length; i++) {
+        say('Checking call ' + (i + 1) + ' of ' + calls.length + '…');
+        try { res.push(await E.replay(calls[i], load, cost, now)); }
+        catch (e) { if (e.code !== 'nocoin') throw e; res.push({ status: 'nocoin' }); }
+      }
+      show(calls, res, cost, example); say('');
+    } catch (e) { say('Couldn’t load prices from Coinbase just now. Wait a minute and try again.'); }
+    lock(false);
+  }
+
+  function show(calls, res, cost, example) {
+    var s = E.summarize(res), body = $('rows'), st = $('stats'); body.textContent = ''; st.textContent = '';
+    $('verdict').textContent = s.closed ? s.wins + ' of ' + s.closed + ' finished ' + (s.closed === 1 ? 'call' : 'calls') + ' made money after costs.' : 'None of these calls has a finished result.';
+    $('caveat').textContent = (example ? 'These example calls are made up from past prices to show how it works. ' : '') + (s.closed && s.closed < 30 ? 'Fewer than 30 finished calls is too few to judge a trader. Treat this as a first look.' : '');
+    if (s.closed) [['Average per call', pct(s.avg), s.avg], ['All added up, same size each', pct(s.total), s.total], ['Longest losing run', String(s.losingRun), 0]].forEach(function (x) {
+      var d = document.createElement('div'); d.append(el('dt', x[0]), el('dd', x[1], x[2] > 0 ? 'up' : x[2] < 0 ? 'down' : '')); st.append(d);
+    });
+    res.forEach(function (r, i) {
+      var c = calls[i], tr = document.createElement('tr'), has = typeof r.pct === 'number';
+      tr.append(el('td', when(c.t) + ' · ' + c.coin + ' ' + (c.side === 1 ? 'long' : 'short') + ' at ' + c.entry),
+        el('td', r.status === 'nocoin' ? 'Coinbase doesn’t list this coin in dollars' : words[r.status] + (has ? ' · ' + when(r.at) : '')),
+        el('td', has ? pct(r.pct) : 'Not counted', has ? (r.pct > 0 ? 'up' : 'down') : ''));
+      body.append(tr);
+    });
+    share = (example ? 'Example with made-up calls: ' : '') + 'I checked ' + calls.length + ' trade call' + (calls.length === 1 ? '' : 's') + ' on real past prices. ' + s.wins + ' of ' + s.closed + ' finished made money after costs (' + cost + '% per side). Average ' + pct(s.avg) + ' per call.' + (s.closed < 30 ? ' Small sample.' : '') + ' https://equinoxtrading.net/check.html';
+    $('copy').hidden = !s.closed; $('copy').textContent = 'Copy the result';
+    $('out').hidden = false; $('verdict').focus({ preventScroll: true }); $('out').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
+  $('form').addEventListener('submit', function (e) { e.preventDefault(); run(false); });
+  $('ex').addEventListener('click', async function () {
+    if (busy) return; lock(true); say('Building example calls from past prices…');
+    try {
+      var day = Math.floor(Date.now() / 86400000) * 86400, lines = [];
+      for (var i = 0; i < 4; i++) {
+        var coin = ['BTC', 'ETH', 'SOL', 'BTC'][i], t = day - [40, 36, 33, 45][i] * 86400 + 14 * 3600, side = i === 3 ? -1 : 1;
+        var bars = await load(coin, t - 3600, t), p = bars[bars.length - 1].c, f = function (x) { return +x.toPrecision(6); };
+        lines.push(new Date(t * 1000).toISOString().slice(0, 16).replace('T', ' ') + ', ' + coin + ', ' + (side === 1 ? 'long' : 'short') + ', ' + f(p) + ', ' + f(p * (1 - side * .03)) + ', ' + f(p * (1 + side * .06)));
+      }
+      $('calls').value = lines.join('\n'); lock(false); run(true);
+    } catch (e) { lock(false); say('Couldn’t load prices from Coinbase just now. Wait a minute and try again.'); }
+  });
+  $('copy').addEventListener('click', async function () {
+    try { await navigator.clipboard.writeText(share); this.textContent = 'Copied'; } catch (e) { prompt('Copy this result:', share); }
+  });
+})();
+</script>
+</body>
+</html>

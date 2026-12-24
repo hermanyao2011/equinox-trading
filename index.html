@@ -7,7 +7,11 @@
 <meta name="description" content="EQUINOX TRADING is a Windows and Mac app that watches crypto, futures and index charts beside TradingView, reads the patterns, signals and key levels as they form, and calls buys on daily crypto charts from one rule tested after fees.">
 <meta property="og:title" content="EQUINOX TRADING">
 <meta property="og:description" content="Chart patterns and signals, read as they form, and one rule tested after fees for buy calls. A Windows and Mac companion app for TradingView.">
-<meta property="og:image" content="app.png">
+<link rel="canonical" href="https://equinoxtrading.net/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://equinoxtrading.net/">
+<meta property="og:image" content="https://equinoxtrading.net/app.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#060607">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0b0c'/%3E%3Crect x='7' y='14' width='4' height='11' fill='%23a8843f'/%3E%3Crect x='14' y='10' width='4' height='12' fill='%23d6b46e'/%3E%3Crect x='21' y='6' width='4' height='11' fill='%23f0d9a0'/%3E%3C/svg%3E">
 <style>
@@ -36,8 +40,10 @@
   .nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
   .wordmark { font-family: var(--serif); font-size: 18px; letter-spacing: .32em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
   .nav nav { display: flex; gap: 26px; margin-left: auto; }
-  .nav nav a { color: var(--text-2); text-decoration: none; font-size: 14px; }
+  .nav nav a { color: var(--text-2); text-decoration: none; font-size: 14px; white-space: nowrap; }
   .nav nav a:hover { color: var(--text); }
+  @media (max-width: 1100px) { .nav nav { gap: 16px; } }
+  @media (max-width: 960px) { .nav nav { gap: 8px; } }
   .nav .dc { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 38px; height: 38px; margin-right: -14px; border-radius: 10px; border: 1px solid var(--border); color: var(--text-2); transition: color .2s, border-color .2s, background .2s; }
   .nav .dc:hover { color: #fff; border-color: rgba(88,101,242,.75); background: rgba(88,101,242,.2); }
   .final-ctas { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
@@ -377,6 +383,7 @@
       EQUINOX TRADING
     </a>
     <nav aria-label="Sections">
+      <a href="check.html">Free call checker</a>
       <a href="#features">Features</a>
       <a href="#aegis">AEGIS</a>
       <a href="#membership">Membership</a>
@@ -398,13 +405,13 @@
       <p class="lede rise d2">Open it beside TradingView and it tells you what the chart is doing, in plain words: the patterns, the signals and the levels that matter, as each bar closes. Its buy calls come from one rule we tested after fees, and we show that rule’s losing years too.</p>
       <div class="phone-only rise d3"><b>On your phone?</b> EQUINOX TRADING runs on Windows and Mac computers. Join the Discord now, then download the app when you’re back at your computer.<br><a class="btn gold sm" href="https://discord.gg/eqx" target="_blank" rel="noopener">Join the Discord</a></div>
       <div class="cta-row rise d3">
-        <a class="btn gold" data-store href="https://apps.microsoft.com/detail/9NBBLTPVD6BG" target="_blank" rel="noopener">
+        <a class="btn gold" href="#membership">Try it free for 7 days</a>
+        <a class="btn" data-store href="https://apps.microsoft.com/detail/9NBBLTPVD6BG" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
           Get it from Microsoft Store
         </a>
         <a class="btn" data-download href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Windows.zip">Windows zip</a>
         <a class="btn" data-download-mac href="https://github.com/hermanyao2011/equinox-trading/releases/latest/download/EQUINOX-TRADING-Mac.dmg">Download for Mac <span class="beta">beta</span></a>
-        <a class="btn" href="#install">How to install</a>
       </div>
       <p class="offer rise d4"><span>Free to download</span><span><a href="refunds.html#trial">Pro and Ultra free for 7 days</a></span><span>Then from $20 a month</span></p>
       <p class="meta rise d4"><span id="dlMeta">Windows 10 and 11: version 1.7.18 in the Microsoft Store, or 1.7.19 as a zip (139 MB) · Mac, macOS 13 or newer: 1.7.19 (232 MB, beta)</span></p>
@@ -424,7 +431,7 @@
         <p>Sound familiar? Here’s what the app gives you for each.</p>
       </div>
       <div class="grid">
-        <div class="card"><h3>“That group only posts its wins.”</h3><p><b>Check calls</b> replays anyone’s calls on real past prices, after fees and slippage, and shows how many made money and the longest losing run. Paste every call, losers included.</p></div>
+        <div class="card"><h3>“That group only posts its wins.”</h3><p><b>Check calls</b> replays anyone’s calls on real past prices, after fees and slippage, and shows how many made money and the longest losing run. Paste every call, losers included. <a href="check.html">Try 10 calls free, no sign-up</a>.</p></div>
         <div class="card"><h3>“I’ve stared at this chart for an hour.”</h3><p>The <b>market read</b> sums up what the chart shows in a few plain sentences: the trend, momentum, volatility and the nearest support and resistance. Patterns it finds are drawn on the chart with their levels.</p></div>
         <div class="card"><h3>“One trade wiped out my week.”</h3><p>Every buy call from the <b>daily rule</b> comes with a stop and a size, set so the stop loses about 1% of your money. A fast market can still fill a stop lower.</p></div>
       </div>
